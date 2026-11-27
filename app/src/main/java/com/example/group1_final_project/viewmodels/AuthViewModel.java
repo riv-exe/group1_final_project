@@ -9,7 +9,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.group1_final_project.GetStartedActivity;
+import com.example.group1_final_project.LoginActivity;
+import com.example.group1_final_project.MainActivity;
 import com.example.group1_final_project.models.UserData;
+import com.google.android.gms.auth.api.Auth;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;

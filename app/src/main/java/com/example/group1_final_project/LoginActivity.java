@@ -127,7 +127,7 @@ public class LoginActivity extends AppCompatActivity {
                 binding.btnGoogleSignUp.setEnabled(true);
 
                 Toast.makeText(this, "Welcome, " + name + "!", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(this, HomeActivity.class);
+                Intent intent = new Intent(this, MainActivity.class);
                 intent.putExtra("USER_NAME", name);
                 startActivity(intent);
                 finish();

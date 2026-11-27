@@ -95,7 +95,7 @@ public class SignUpActivity extends AppCompatActivity {
                 binding.progressBar.setVisibility(View.GONE);
                 Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(this, HomeActivity.class);
+                Intent intent = new Intent(this, MainActivity.class);
                 intent.putExtra("USER_NAME", ((AuthState.Success) state).getName());
                 startActivity(intent);
                 finish();
