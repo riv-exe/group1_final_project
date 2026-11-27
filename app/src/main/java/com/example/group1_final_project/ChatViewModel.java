@@ -39,15 +39,21 @@ public class ChatViewModel extends ViewModel {
             .callTimeout(60, TimeUnit.SECONDS).build();
     public LiveData<List<Message>> getMessages() { return messages; }
     public LiveData<Boolean> getLoading() { return loading; }
+
+    private final JsonArray conversationHistory = new JsonArray();
+
     public void sendMessage(String prompt) {
         if (Boolean.TRUE.equals(loading.getValue())) return;
         if (prompt.trim().isEmpty()) return;
+
         if (API_KEY.equals(null)) {
             append(new Message("Set your Groq API key first.", false));
             return;
         }
+
         append(new Message(prompt, true));
         loading.setValue(true);
+
         worker.execute(() -> {
             String result;
             try { result = callGroqApi(prompt); }
@@ -66,11 +72,10 @@ public class ChatViewModel extends ViewModel {
         JsonObject user = new JsonObject();
         user.addProperty("role", "user");
         user.addProperty("content", prompt);
-        JsonArray chat = new JsonArray();
-        chat.add(user);
+        conversationHistory.add(user);
         JsonObject json = new JsonObject();
         json.addProperty("model", MODEL);
-        json.add("messages", chat);
+        json.add("messages", conversationHistory);
         json.addProperty("max_completion_tokens", 2048);
         RequestBody body = RequestBody.create(json.toString(),
                 MediaType.get("application/json; charset=utf-8"));
@@ -98,8 +103,22 @@ public class ChatViewModel extends ViewModel {
                 String answer = choices.get(0).getAsJsonObject()
                         .getAsJsonObject("message")
                         .get("content").getAsString();
+
                 if (answer.trim().isEmpty())
                     throw new IOException("Empty answer. Try again.");
+
+                JsonObject assistant = new JsonObject();
+
+                assistant.addProperty("role", "assistant");
+                assistant.addProperty("content", answer);
+
+                conversationHistory.add(assistant);
+
+                while (conversationHistory.size() > 20) {
+                    conversationHistory.remove(0);
+                    conversationHistory.remove(0);
+                }
+
                 return answer;
             } catch (RuntimeException e) {
                 throw new IOException("Unexpected response format.", e);
