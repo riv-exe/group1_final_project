@@ -31,11 +31,13 @@
                 android:src="@drawable/ic_menu"
                 android:contentDescription="Open navigation menu"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Temporary UI"
-                android:textStyle="bold"/>
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Prompt-O"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="20sp"-->
+<!--                android:textStyle="bold"/>-->
             
             <Space
                 android:layout_width="0dp"
@@ -141,8 +143,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="BotChog"
-            android:textSize="22sp"
+            android:text="@string/app_name"
+            android:textSize="25sp"
             android:textColor="@color/black"
             android:textStyle="bold"
             android:padding="12dp"/>
