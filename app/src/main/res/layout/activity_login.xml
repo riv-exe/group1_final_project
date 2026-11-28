@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F8FA"
+    android:background="#FFFFFF"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:padding="24dp">
 
         <ImageButton
@@ -23,6 +23,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- CHAIN HEAD: packed style centers the whole chain vertically -->
         <TextView
             android:id="@+id/tvWelcomeTitle"
             android:layout_width="0dp"
@@ -33,9 +34,11 @@
             android:textColor="#111111"
             android:textSize="28sp"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tvWelcomeSubtitle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnBack" />
+            app:layout_constraintTop_toBottomOf="@id/btnBack"
+            app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
             android:id="@+id/tvWelcomeSubtitle"
@@ -46,6 +49,7 @@
             android:textAlignment="center"
             android:textColor="#7A7A82"
             android:textSize="13sp"
+            app:layout_constraintBottom_toTopOf="@id/tvEmailLabel"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcomeTitle" />
@@ -57,9 +61,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Email Address"
-            android:textColor="#1C1C1E"
+            android:textColor="#7A7A7A"
             android:textSize="13sp"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tilEmail"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcomeSubtitle" />
@@ -73,6 +78,7 @@
             app:endIconMode="clear_text"
             app:errorEnabled="false"
             app:hintEnabled="false"
+            app:layout_constraintBottom_toTopOf="@id/tvPasswordLabel"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvEmailLabel">
@@ -104,9 +110,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Password"
-            android:textColor="#1C1C1E"
+            android:textColor="#7A7A7A"
             android:textSize="13sp"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tilPassword"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilEmail" />
@@ -120,6 +127,7 @@
             app:endIconMode="password_toggle"
             app:errorEnabled="false"
             app:hintEnabled="false"
+            app:layout_constraintBottom_toTopOf="@id/tvError"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvPasswordLabel">
@@ -153,6 +161,7 @@
             android:textColor="@android:color/holo_red_dark"
             android:textSize="13sp"
             android:visibility="invisible"
+            app:layout_constraintBottom_toTopOf="@id/btnSignIn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPassword" />
@@ -169,6 +178,7 @@
             android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/dividerContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvError" />
@@ -181,6 +191,7 @@
             android:layout_marginTop="24dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            app:layout_constraintBottom_toTopOf="@id/btnGoogleSignUp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnSignIn">
@@ -222,6 +233,7 @@
             android:textAllCaps="false"
             android:textColor="#111111"
             android:textSize="14sp"
+            app:layout_constraintBottom_toTopOf="@id/progressBar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dividerContainer" />
@@ -232,10 +244,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/tvSignUp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnGoogleSignUp" />
 
+        <!-- CHAIN TAIL: bottom anchored to parent, bias removed -->
         <TextView
             android:id="@+id/tvSignUp"
             android:layout_width="wrap_content"
@@ -245,14 +259,13 @@
             android:focusable="true"
             android:gravity="center"
             android:text="Don't have an account? Sign Up"
-            android:textColor="#6C5CE7"
+            android:textColor="#587fb1"
             android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/progressBar"
-            app:layout_constraintVertical_bias="1.0" />
+            app:layout_constraintTop_toBottomOf="@id/progressBar" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

@@ -19,7 +19,8 @@
         <ImageView
         android:layout_width="140dp"
         android:layout_height="140dp"
-        android:src="@drawable/okay"/>
+            android:scaleType="centerCrop"
+        android:src="@drawable/prompt_o_no_text"/>
 
         <TextView
             android:layout_width="wrap_content"
