@@ -20,7 +20,7 @@
         android:layout_width="140dp"
         android:layout_height="140dp"
             android:scaleType="centerCrop"
-        android:src="@drawable/prompt_o_no_text"/>
+        android:src="@drawable/prompt_o"/>
 
         <TextView
             android:layout_width="wrap_content"
