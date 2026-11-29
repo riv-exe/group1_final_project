@@ -1,10 +1,7 @@
 package com.example.group1_final_project;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -33,8 +30,10 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityHomeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        getSupportActionBar().hide();
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         auth = FirebaseAuth.getInstance();
@@ -42,55 +41,76 @@ public class HomeActivity extends AppCompatActivity {
         loadUserData();
         setupClickListeners();
         observeAuthState();
-        updateProfile();
     }
 
     private void loadUserData() {
         FirebaseUser currentUser = auth.getCurrentUser();
-        if (currentUser != null) {
-            // Assumes getUserData now takes a callback instead of being a suspend function
-            authViewModel.getUserData(currentUser.getUid(), userData -> {
-                if (userData != null && !isFinishing() && !isDestroyed()) {
-                    SimpleDateFormat createdFormat =
-                            new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
-                    SimpleDateFormat loginFormat =
-                            new SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault());
-
-                    String info = "Email: " + userData.getEmail() + "\n"
-                            + "Member since: " + createdFormat.format(new Date(userData.getCreatedAt())) + "\n"
-                            + "Last login: " + loginFormat.format(new Date(userData.getLastLogin()));
-
-                    binding.tvUserInfo.setText(info);
-                    binding.tvUserInfo.setVisibility(View.VISIBLE);
-                }
-            });
+        if (currentUser == null) {
+            return;
         }
+
+        authViewModel.getUserData(currentUser.getUid(), userData -> {
+            if (userData == null || isFinishing() || isDestroyed()) {
+                return;
+            }
+
+            SimpleDateFormat createdFormat =
+                    new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+            SimpleDateFormat loginDateFormat =
+                    new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+            SimpleDateFormat loginTimeFormat =
+                    new SimpleDateFormat("HH:mm", Locale.getDefault());
+
+            Date createdDate = new Date(userData.getCreatedAt());
+            Date lastLoginDate = new Date(userData.getLastLogin());
+
+            binding.name.setText(userData.getName());
+            binding.tvEmail.setText(userData.getEmail());
+            binding.tvMemberSince.setText(createdFormat.format(createdDate));
+            binding.tvLastLoginDate.setText(loginDateFormat.format(lastLoginDate));
+            binding.tvLastLoginTime.setText(loginTimeFormat.format(lastLoginDate));
+
+            String profileUrl = userData.getProfileUrl();
+            if (profileUrl != null && !profileUrl.isEmpty()) {
+                Glide.with(this)
+                        .load(profileUrl)
+                        .placeholder(R.drawable.default_profile)
+                        .error(R.drawable.default_profile)
+                        .into(binding.profile);
+            } else {
+                binding.profile.setImageResource(R.drawable.default_profile);
+            }
+        });
     }
 
     private void setupClickListeners() {
+        binding.btnBack.setOnClickListener(v -> finish());
+
         binding.btnLogout.setOnClickListener(v -> authViewModel.signOut());
-        binding.deleteAcc.setOnClickListener(v -> {
 
-            authViewModel.deleteUserAccount(new AuthViewModel.DeleteCallback() {
+        binding.deleteAcc.setOnClickListener(v ->
+                authViewModel.deleteUserAccount(new AuthViewModel.DeleteCallback() {
+                    @Override
+                    public void onSuccess() {
+                        Toast.makeText(
+                                HomeActivity.this,
+                                "Account Deleted Successfully!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    }
 
-                @Override
-                public void onSuccess() {
-                    Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                            Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
-                    startActivity(intent);
-                    finish();
-                    Toast.makeText(HomeActivity.this, "Account Deleted Successfully!", Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public void onFailure(String error) {
-                    Toast.makeText(HomeActivity.this, error, Toast.LENGTH_SHORT).show();
-                }
-            });
-
-        });
+                    @Override
+                    public void onFailure(String error) {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(HomeActivity.this, error, Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                })
+        );
     }
 
     private void observeAuthState() {
@@ -102,34 +122,6 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(intent);
                 finish();
             }
-        });
-    }
-
-    private void updateProfile() {
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-
-        if (currentUser == null) {
-            return;
-        }
-
-        authViewModel.getUserData(currentUser.getUid(), userData -> {
-
-            if (userData == null || isFinishing() || isDestroyed()) {
-                return;
-            }
-
-            String profileUrl = userData.getProfileUrl();
-
-            if (profileUrl != null && !profileUrl.isEmpty()) {
-                Glide.with(this)
-                        .load(profileUrl)
-                        .placeholder(R.drawable.default_profile)
-                        .error(R.drawable.default_profile)
-                        .into(binding.profile);
-            }
-
-            //
-            binding.name.setText(userData.getName());
         });
     }
 }
