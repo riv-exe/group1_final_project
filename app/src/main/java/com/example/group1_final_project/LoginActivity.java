@@ -21,11 +21,16 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
+import android.text.Editable;
+import android.text.TextWatcher;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
+
 
     // Google Sign Up Launcher (for new account creation)
     private final ActivityResultLauncher<Intent> googleSignUpLauncher =
@@ -61,23 +66,76 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        getSupportActionBar().hide();
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
-        authViewModel.setupGoogleSignUp(this); // Setup for Google Sign Up only
+        authViewModel.setupGoogleSignUp(this);
 
+        setupClearErrorOnType();
         setupClickListeners();
         observeAuthState();
     }
 
+    private void performSignIn() {
+        String email = binding.etEmail.getText() != null
+                ? binding.etEmail.getText().toString().trim() : "";
+        String password = binding.etPassword.getText() != null
+                ? binding.etPassword.getText().toString() : "";
+
+        // Clear previous errors before validating again
+        binding.tilEmail.setError(null);
+        binding.tilPassword.setError(null);
+        binding.tvError.setVisibility(View.GONE);
+
+        boolean isValid = true;
+
+        ValidationResult emailValidation = Validation.validateEmail(email);
+        if (emailValidation instanceof ValidationResult.Error) {
+            binding.tilEmail.setError(((ValidationResult.Error) emailValidation).getMessage());
+            isValid = false;
+        }
+
+        ValidationResult passwordValidation = Validation.validatePassword(password);
+        if (passwordValidation instanceof ValidationResult.Error) {
+            binding.tilPassword.setError(((ValidationResult.Error) passwordValidation).getMessage());
+            isValid = false;
+        }
+
+        if (!isValid) {
+            return;
+        }
+
+        authViewModel.signIn(email, password);
+    }
+
+    private void setupClearErrorOnType() {
+        clearErrorWhenTyping(binding.etEmail, binding.tilEmail);
+        clearErrorWhenTyping(binding.etPassword, binding.tilPassword);
+    }
+
+    private void clearErrorWhenTyping(TextInputEditText editText, TextInputLayout textInputLayout) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (textInputLayout.getError() != null) {
+                    textInputLayout.setError(null);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
     private void setupClickListeners() {
         // Back to GetStartedActivity
-        binding.btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(this, GetStartedActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
+        // Back button
+        binding.btnBack.setOnClickListener(v -> finish());
 
         // Email/Password Sign In
         binding.btnSignIn.setOnClickListener(v -> performSignIn());
@@ -94,24 +152,7 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(this, SignUpActivity.class)));
     }
 
-    private void performSignIn() {
-        String email = binding.etEmail.getText().toString().trim();
-        String password = binding.etPassword.getText().toString();
 
-        ValidationResult emailValidation = Validation.validateEmail(email);
-        if (emailValidation instanceof ValidationResult.Error) {
-            showError(((ValidationResult.Error) emailValidation).getMessage());
-            return;
-        }
-
-        ValidationResult passwordValidation = Validation.validatePassword(password);
-        if (passwordValidation instanceof ValidationResult.Error) {
-            showError(((ValidationResult.Error) passwordValidation).getMessage());
-            return;
-        }
-
-        authViewModel.signIn(email, password);
-    }
 
     private void observeAuthState() {
         authViewModel.getAuthState().observe(this, state -> {
@@ -145,5 +186,7 @@ public class LoginActivity extends AppCompatActivity {
         binding.tvError.setText(message);
         binding.tvError.setVisibility(View.VISIBLE);
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+
     }
+
 }

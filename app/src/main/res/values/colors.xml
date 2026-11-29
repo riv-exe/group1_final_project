@@ -23,4 +23,6 @@
     <color name="purple_200">@color/blue_light</color>
     <color name="teal_200">@color/yellow_light</color>
     <color name="teal_700">@color/yellow_dark</color>
+
+    <color name="error_red">#E5484D</color>
 </resources>
