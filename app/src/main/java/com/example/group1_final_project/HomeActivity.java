@@ -1,7 +1,9 @@
 package com.example.group1_final_project;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -9,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import com.example.group1_final_project.databinding.ActivityHomeBinding;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
@@ -36,16 +39,10 @@ public class HomeActivity extends AppCompatActivity {
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         auth = FirebaseAuth.getInstance();
 
-        String userName = getIntent().getStringExtra("USER_NAME");
-        if (userName == null) {
-            userName = "User";
-        }
-//        binding.username.setText(userName);
-        binding.tvWelcome.setText(userName);
-
         loadUserData();
         setupClickListeners();
         observeAuthState();
+        updateProfile();
     }
 
     private void loadUserData() {
@@ -83,6 +80,34 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(intent);
                 finish();
             }
+        });
+    }
+
+    private void updateProfile() {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (currentUser == null) {
+            return;
+        }
+
+        authViewModel.getUserData(currentUser.getUid(), userData -> {
+
+            if (userData == null || isFinishing() || isDestroyed()) {
+                return;
+            }
+
+            String profileUrl = userData.getProfileUrl();
+
+            if (profileUrl != null && !profileUrl.isEmpty()) {
+                Glide.with(this)
+                        .load(profileUrl)
+                        .placeholder(R.drawable.default_profile)
+                        .error(R.drawable.default_profile)
+                        .into(binding.profile);
+            }
+
+            //
+            binding.name.setText(userData.getName());
         });
     }
 }

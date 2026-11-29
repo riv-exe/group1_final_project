@@ -38,7 +38,7 @@
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tvWelcome"
+            android:id="@+id/name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -88,7 +88,7 @@
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
         android:layout_height="54dp"
-        android:background="@drawable/bg_sign_up_pill"
+        android:background="@drawable/bg_btn_dark_pill"
         android:text="Logout"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"

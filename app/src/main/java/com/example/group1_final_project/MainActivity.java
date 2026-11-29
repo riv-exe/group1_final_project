@@ -2,6 +2,7 @@
 package com.example.group1_final_project;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -10,9 +11,11 @@ import androidx.core.view.GravityCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-
+import com.bumptech.glide.Glide;
 import com.example.group1_final_project.databinding.ActivityMainBinding;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import android.view.View;
 
@@ -23,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private ChatViewModel viewModel;
     private ChatAdapter adapter;
     private AuthViewModel authViewModel;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,9 +80,39 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setupDrawer();
+
+        updateProfile();
+
+        binding.profile.setOnClickListener(v -> {
+            Intent intent = new Intent(this, HomeActivity.class);
+            startActivity(intent);
+        });
     }
 
+    private void updateProfile() {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
+        if (currentUser == null) {
+            return;
+        }
+
+        authViewModel.getUserData(currentUser.getUid(), userData -> {
+
+            if (userData == null || isFinishing() || isDestroyed()) {
+                return;
+            }
+
+            String profileUrl = userData.getProfileUrl();
+
+            if (profileUrl != null && !profileUrl.isEmpty()) {
+                Glide.with(this)
+                        .load(profileUrl)
+                        .placeholder(R.drawable.default_profile)
+                        .error(R.drawable.default_profile)
+                        .into(binding.profile);
+            }
+        });
+    }
 
     private void setupDrawer() {
 

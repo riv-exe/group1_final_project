@@ -12,6 +12,7 @@ public class UserData implements Parcelable {
     private String userId = "";
     private String name = "";
     private String email = "";
+    private String profileUrl = "Peek A BOO!";
     private long createdAt = System.currentTimeMillis();
     private long lastLogin = System.currentTimeMillis();
 
@@ -19,10 +20,11 @@ public class UserData implements Parcelable {
     public UserData() {
     }
 
-    public UserData(String userId, String name, String email, long createdAt, long lastLogin) {
+    public UserData(String userId, String name, String email, String profileUrl, long createdAt, long lastLogin) {
         this.userId = userId;
         this.name = name;
         this.email = email;
+        this.profileUrl = profileUrl;
         this.createdAt = createdAt;
         this.lastLogin = lastLogin;
     }
@@ -31,6 +33,7 @@ public class UserData implements Parcelable {
     public String getUserId() { return userId; }
     public String getName() { return name; }
     public String getEmail() { return email; }
+    public String getProfileUrl() {return  profileUrl; }
     public long getCreatedAt() { return createdAt; }
     public long getLastLogin() { return lastLogin; }
 
@@ -38,6 +41,7 @@ public class UserData implements Parcelable {
     public void setUserId(String userId) { this.userId = userId; }
     public void setName(String name) { this.name = name; }
     public void setEmail(String email) { this.email = email; }
+    public  void setProfileUrl(String profileUrl) {this.profileUrl = profileUrl;}
     public void setCreatedAt(long createdAt) { this.createdAt = createdAt; }
     public void setLastLogin(long lastLogin) { this.lastLogin = lastLogin; }
 
@@ -46,6 +50,7 @@ public class UserData implements Parcelable {
         userId = in.readString();
         name = in.readString();
         email = in.readString();
+        profileUrl = in.readString();
         createdAt = in.readLong();
         lastLogin = in.readLong();
     }
@@ -55,6 +60,7 @@ public class UserData implements Parcelable {
         dest.writeString(userId);
         dest.writeString(name);
         dest.writeString(email);
+        dest.writeString(profileUrl);
         dest.writeLong(createdAt);
         dest.writeLong(lastLogin);
     }
@@ -86,18 +92,19 @@ public class UserData implements Parcelable {
                 && lastLogin == that.lastLogin
                 && Objects.equals(userId, that.userId)
                 && Objects.equals(name, that.name)
-                && Objects.equals(email, that.email);
+                && Objects.equals(email, that.email)
+                && Objects.equals(profileUrl, that.profileUrl);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(userId, name, email, createdAt, lastLogin);
+        return Objects.hash(userId, name, email, profileUrl, createdAt, lastLogin);
     }
 
     @NonNull
     @Override
     public String toString() {
-        return "UserData(userId=" + userId + ", name=" + name + ", email=" + email
+        return "UserData(userId=" + userId + ", name=" + name + ", email=" + email + ", profileUrl=" + profileUrl
                 + ", createdAt=" + createdAt + ", lastLogin=" + lastLogin + ")";
     }
 }

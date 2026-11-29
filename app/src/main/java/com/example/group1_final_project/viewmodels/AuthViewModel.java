@@ -232,8 +232,21 @@ public class AuthViewModel extends ViewModel {
                                     @NonNull Runnable onDone) {
         try {
             long now = System.currentTimeMillis();
-            String email = user.getEmail() != null ? user.getEmail() : "";
-            UserData userData = new UserData(user.getUid(), name, email, now, now);
+
+            String email = user.getEmail() != null
+                    ? user.getEmail() : "";
+
+            String profileUrl = user.getPhotoUrl() != null
+                    ? user.getPhotoUrl().toString().replace("=s96-c", "=s800-c") : "";
+
+            UserData userData = new UserData(
+                    user.getUid(),
+                    name,
+                    email,
+                    profileUrl,
+                    now,
+                    now
+            );
 
             database.child("users").child(user.getUid()).setValue(userData)
                     .addOnCompleteListener(task -> {
