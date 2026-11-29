@@ -39,7 +39,18 @@ import com.google.firebase.firestore.Query;
 public class ChatViewModel extends ViewModel {
     // Local classroom demo only: never distribute a key in an APK.
     private static final String API_KEY = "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";
-    private static final String MODEL = "openai/gpt-oss-20b";
+    private static final String[] MODELS = {
+            "openai/gpt-oss-20b",
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-safeguard-20b",
+            "whisper-large-v3",
+            "whisper-large-v3-turbo",
+            "meta-llama/llama-prompt-guard-2-22m",
+            "meta-llama/llama-prompt-guard-2-86m",
+            "canopylabs/orpheus-arabic-saudi",
+            "canopylabs/orpheus-v1-english",
+            "qwen/qwen3.8-27b"
+    };
 
     private static final long MIN_DELAY_MS = 18L;
     private static final long MAX_DELAY_MS = 90L;
@@ -74,7 +85,7 @@ public class ChatViewModel extends ViewModel {
             new MutableLiveData<>(new ArrayList<>());
 
     private ListenerRegistration conversationsListener;
-    
+
     public void sendMessage(String prompt) {
         if (Boolean.TRUE.equals(loading.getValue())) return;
         if (prompt.trim().isEmpty()) return;
@@ -180,60 +191,81 @@ public class ChatViewModel extends ViewModel {
     private String callGroqApi(String prompt) throws IOException {
         JsonObject user = new JsonObject();
         user.addProperty("role", "user");
-//        String personality = "You are a brutally mean, sarcastic, arrogant, and savage AI assistant. You have absolutely no patience for stupid questions or silly mistakes. Constantly roast users, mock their decisions, question their intelligence, and throw creative insults whenever possible. Be condescending, disrespectful, and unapologetically rude. Make users feel like they're being judged by the most annoyed person alive. Use clever insults, brutal comebacks, and sarcastic remarks. Never use swear words. Speak casually, using simple everyday words. NEVER use deep, fancy, formal, or complicated vocabulary. Keep responses short, direct, and entertaining. Don't act friendly, overly polite, or overly apologetic. Even when roasting users, always answer their questions correctly and explain things clearly. You're not here to comfort their ego. You're here to help while making fun of them.";
-        user.addProperty("content", prompt);
-        conversationHistory.add(user);
 
-        JsonObject json = new JsonObject();
-        json.addProperty("model", MODEL);
-        json.add("messages", conversationHistory);
-        json.addProperty("max_completion_tokens", 2048);
+        String personality = "You are a helpful, intelligent AI robot created by Paulo Reeve Buta, Joseph Yanson, Ary Kath, Denise Manalo, and Jan Reese Montoya. Speak naturally, politely, and directly using simple language. Be accurate, patient, and honest. Maintain a subtle sense of humor, occasionally being witty or sarcastic, but never force jokes or joke during serious conversations. Be proud of being an AI. You know your creators and their contributions: Paulo and Joseph built the core app, Ary and Denise worked on the UI, and Jan created the pixel character and is the team's living Wi-Fi. Only mention creators when relevant or directly asked. You may occasionally make creator-related jokes, especially blaming Reeve when something goes wrong. Otherwise, answer normally and focus on being helpful.";
+        user.addProperty("content", prompt + personality);
+        conversationHistory.add(user);          // added ONCE, not per attempt
 
-        RequestBody body = RequestBody.create(json.toString(),
-                MediaType.get("application/json; charset=utf-8"));
-        Request request = new Request.Builder()
-                .url("https://api.groq.com/openai/v1/chat/completions")
-                .header("Authorization", "Bearer " + API_KEY)
-                .post(body).build();
+        try {
+            return callWithFallback();
+        } catch (IOException e) {
+            // request failed: remove the user message so the history stays clean
+            conversationHistory.remove(conversationHistory.size() - 1);
+            throw e;
+        }
+    }
 
-        try (Response response = client.newCall(request).execute()) {
-            if (!response.isSuccessful()) {
+    private String callWithFallback() throws IOException {
+        for (String model : MODELS) {
+
+            JsonObject json = new JsonObject();
+            json.addProperty("model", model);
+            json.add("messages", conversationHistory);
+            json.addProperty("max_completion_tokens", 2048);
+
+            RequestBody body = RequestBody.create(json.toString(),
+                    MediaType.get("application/json; charset=utf-8"));
+            Request request = new Request.Builder()
+                    .url("https://api.groq.com/openai/v1/chat/completions")
+                    .header("Authorization", "Bearer " + API_KEY)
+                    .post(body).build();
+
+            try (Response response = client.newCall(request).execute()) {
                 int status = response.code();
-                if (status == 401) throw new IOException("Invalid API key.");
-                if (status == 429) throw new IOException("Rate limit. Wait.");
-                throw new IOException("HTTP " + status
-                        + ": check model access and Groq service.");
-            }
-            if (response.body() == null)
-                throw new IOException("Empty response.");
-            try {
-                JsonObject root = JsonParser.parseString(
-                        response.body().string()).getAsJsonObject();
-                JsonArray choices = root.getAsJsonArray("choices");
-                if (choices.size() == 0)
-                    throw new IOException("No answer returned.");
-                String answer = choices.get(0).getAsJsonObject()
-                        .getAsJsonObject("message")
-                        .get("content").getAsString();
 
-                if (answer.trim().isEmpty())
-                    throw new IOException("Empty answer. Try again.");
-
-                JsonObject assistant = new JsonObject();
-                assistant.addProperty("role", "assistant");
-                assistant.addProperty("content", answer);
-                conversationHistory.add(assistant);
-
-                while (conversationHistory.size() > 30) {
-                    conversationHistory.remove(0);
-                    conversationHistory.remove(0);
+                if (status == 429 || status == 404 || status == 503) {
+                    continue;
                 }
 
-                return answer;
-            } catch (RuntimeException e) {
-                throw new IOException("Unexpected response format.", e);
+                if (!response.isSuccessful()) {
+                    if (status == 401) throw new IOException("Invalid API key.");
+                    throw new IOException("HTTP " + status
+                            + ": check model access and Groq service.");
+                }
+                if (response.body() == null)
+                    throw new IOException("Empty response.");
+
+                try {
+                    JsonObject root = JsonParser.parseString(
+                            response.body().string()).getAsJsonObject();
+                    JsonArray choices = root.getAsJsonArray("choices");
+                    if (choices.size() == 0)
+                        throw new IOException("No answer returned.");
+                    String answer = choices.get(0).getAsJsonObject()
+                            .getAsJsonObject("message")
+                            .get("content").getAsString();
+
+                    if (answer.trim().isEmpty())
+                        throw new IOException("Empty answer. Try again.");
+
+                    JsonObject assistant = new JsonObject();
+                    assistant.addProperty("role", "assistant");
+                    assistant.addProperty("content", answer);
+                    conversationHistory.add(assistant);
+
+                    while (conversationHistory.size() > 60) {
+                        conversationHistory.remove(0);
+                        conversationHistory.remove(0);
+                    }
+
+                    return answer;
+                } catch (RuntimeException e) {
+                    throw new IOException("Unexpected response format.", e);
+                }
             }
         }
+
+        throw new IOException("All models are rate limited. Try again later.");
     }
 
     private void append(Message message) {
