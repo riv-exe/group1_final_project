@@ -74,7 +74,7 @@ public class ChatViewModel extends ViewModel {
             new MutableLiveData<>(new ArrayList<>());
 
     private ListenerRegistration conversationsListener;
-
+    
     public void sendMessage(String prompt) {
         if (Boolean.TRUE.equals(loading.getValue())) return;
         if (prompt.trim().isEmpty()) return;
@@ -294,6 +294,8 @@ public class ChatViewModel extends ViewModel {
     }
 
     public void loadConversation(String conversationId) {
+        stopTyping();
+        loading.setValue(false);
 
         this.conversationId = conversationId;
 
