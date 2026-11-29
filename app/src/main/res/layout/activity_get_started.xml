@@ -17,10 +17,11 @@
         android:gravity="center">
 
         <ImageView
-        android:layout_width="140dp"
-        android:layout_height="140dp"
+            android:id="@+id/ivLogo"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
             android:scaleType="centerCrop"
-        android:src="@drawable/prompt_o"/>
+            android:src="@drawable/animated_logo" />
 
         <TextView
             android:layout_width="wrap_content"

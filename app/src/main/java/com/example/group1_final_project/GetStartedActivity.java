@@ -1,4 +1,3 @@
-
 package com.example.group1_final_project;
 
 import android.content.Intent;
@@ -8,6 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import com.example.group1_final_project.databinding.ActivityGetStartedBinding;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
@@ -23,6 +23,11 @@ public class GetStartedActivity extends AppCompatActivity {
 
         binding = ActivityGetStartedBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        Glide.with(this)
+                .asGif()
+                .load(R.drawable.animated_logo)
+                .into(binding.ivLogo);
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
@@ -45,7 +50,6 @@ public class GetStartedActivity extends AppCompatActivity {
 
     private void observeAuthState() {
         authViewModel.getAuthState().observe(this, state -> {
-
             if (state instanceof AuthState.Success) {
                 String name = ((AuthState.Success) state).getName();
 
