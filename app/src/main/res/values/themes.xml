@@ -10,7 +10,9 @@
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
-        <item name="android:statusBarColor">#001A4B6B</item>
+        <!-- Fixed -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+
         <item name="android:windowLightStatusBar">true</item>
         <!-- Customize your theme here. -->
     </style>

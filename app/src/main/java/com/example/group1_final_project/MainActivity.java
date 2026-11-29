@@ -10,10 +10,12 @@ import androidx.core.view.GravityCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+
 import com.example.group1_final_project.databinding.ActivityMainBinding;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 
 import android.view.View;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -75,6 +77,8 @@ public class MainActivity extends AppCompatActivity {
 
         setupDrawer();
     }
+
+
 
     private void setupDrawer() {
 
