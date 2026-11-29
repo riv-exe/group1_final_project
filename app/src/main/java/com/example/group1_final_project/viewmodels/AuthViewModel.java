@@ -2,6 +2,7 @@ package com.example.group1_final_project.viewmodels;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -283,6 +284,34 @@ public class AuthViewModel extends ViewModel {
             googleSignInClient.signOut();
         }
         authState.setValue(AuthState.SignedOut.INSTANCE);
+    }
+
+    public interface DeleteCallback {
+        void onSuccess();
+        void onFailure(String error);
+    }
+
+    public void deleteUserAccount(DeleteCallback callback) {
+        FirebaseUser user = auth.getCurrentUser();
+
+        if (user == null) {
+            callback.onFailure("No user logged in");
+            return;
+        }
+
+        database.child("users").child(user.getUid()).removeValue()
+                .addOnSuccessListener(unused -> {
+                    user.delete()
+                            .addOnSuccessListener(unused2 -> {
+                                callback.onSuccess();
+                            })
+                            .addOnFailureListener(e -> {
+                                callback.onFailure(e.getMessage());
+                            });
+                })
+                .addOnFailureListener(e -> {
+                    callback.onFailure(e.getMessage());
+                });
     }
 
     private String errorMessage(@Nullable Exception e, @NonNull String fallback) {

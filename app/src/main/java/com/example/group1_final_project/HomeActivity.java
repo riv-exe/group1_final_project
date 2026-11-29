@@ -69,6 +69,28 @@ public class HomeActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
         binding.btnLogout.setOnClickListener(v -> authViewModel.signOut());
+        binding.deleteAcc.setOnClickListener(v -> {
+
+            authViewModel.deleteUserAccount(new AuthViewModel.DeleteCallback() {
+
+                @Override
+                public void onSuccess() {
+                    Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+                    startActivity(intent);
+                    finish();
+                    Toast.makeText(HomeActivity.this, "Account Deleted Successfully!", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onFailure(String error) {
+                    Toast.makeText(HomeActivity.this, error, Toast.LENGTH_SHORT).show();
+                }
+            });
+
+        });
     }
 
     private void observeAuthState() {

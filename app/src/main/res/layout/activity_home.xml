@@ -83,6 +83,20 @@
         android:textColor="#7A7A82"
         android:textSize="13sp" />
 
+    <!--    just for debug-->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/deleteAcc"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_btn_dark_pill"
+        android:text="Delete Account (Debug)"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+
     <!-- Logout Pill Button -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnLogout"
