@@ -166,7 +166,7 @@ public class ChatViewModel extends ViewModel {
         List<Message> next = new ArrayList<>(current);
         int lastIndex = next.size() - 1;
         Message last = next.get(lastIndex);
-        next.set(lastIndex, new Message(text, last.isUser()));
+        next.set(lastIndex, new Message(text, last.isUser(), last.getTimestamp()));
         messages.setValue(next);
     }
 
@@ -224,7 +224,7 @@ public class ChatViewModel extends ViewModel {
                 assistant.addProperty("content", answer);
                 conversationHistory.add(assistant);
 
-                while (conversationHistory.size() > 20) {
+                while (conversationHistory.size() > 30) {
                     conversationHistory.remove(0);
                     conversationHistory.remove(0);
                 }
@@ -317,7 +317,10 @@ public class ChatViewModel extends ViewModel {
 
                         boolean isUser = "user".equals(role);
 
-                        loadedMessages.add(new Message(content, isUser));
+                        com.google.firebase.Timestamp ts = document.getTimestamp("timestamp");
+                        long time = ts != null ? ts.toDate().getTime() : System.currentTimeMillis();
+
+                        loadedMessages.add(new Message(content, isUser, time));
 
                         JsonObject item = new JsonObject();
                         item.addProperty("role", role);
