@@ -44,7 +44,7 @@
             android:layout_marginTop="4dp"
             android:text="Username"
             android:textAlignment="center"
-            android:textColor="#6C5CE7"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold" />
 
