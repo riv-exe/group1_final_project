@@ -13,8 +13,8 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:background="@drawable/bg_light_pill"
             android:contentDescription="Back"
             android:padding="10dp"
@@ -221,7 +221,7 @@
             android:layout_width="0dp"
             android:layout_height="54dp"
             android:layout_marginTop="8dp"
-            android:background="@drawable/bg_sign_up_pill"
+            android:background="@drawable/bg_btn_dark_pill"
             android:text="Sign Up"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"

@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.group1_final_project.databinding.ActivityMainBinding;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 
+import android.view.View;
+
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
@@ -43,7 +45,12 @@ public class MainActivity extends AppCompatActivity {
         viewModel.getMessages().observe(this, messages -> {
             adapter.submitMessages(messages);
 
-            if (!messages.isEmpty()) {
+            boolean hasMessages = messages != null && !messages.isEmpty();
+            int emptyVisibility = hasMessages ? View.GONE : View.VISIBLE;
+            binding.tvEmptylogo.setVisibility(emptyVisibility);
+            binding.tvEmptyPrompt.setVisibility(emptyVisibility);
+
+            if (hasMessages) {
                 binding.rvChat.scrollToPosition(messages.size() - 1);
             }
         });

@@ -143,12 +143,14 @@
             app:layout_constraintTop_toBottomOf="@id/tilPassword" />
 
         <!-- Sign In Button -->
+
+        <!-- OR Divider -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSignIn"
             android:layout_width="0dp"
             android:layout_height="54dp"
             android:layout_marginTop="14dp"
-            android:background="@drawable/bg_sign_up_pill"
+            android:background="@drawable/bg_btn_dark_pill"
             android:text="Sign In"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
@@ -159,7 +161,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvError" />
 
-        <!-- OR Divider -->
         <LinearLayout
             android:id="@+id/dividerContainer"
             android:layout_width="0dp"
