@@ -101,7 +101,7 @@ public class SignUpActivity extends AppCompatActivity {
         }
 
         // Call your AuthViewModel sign-up method (adjust method name/params if needed)
-        authViewModel.signUp(name, email, password);
+        authViewModel.signUp(email, password, name);
     }
 
     // Automatically removes the red border when the user starts typing again
