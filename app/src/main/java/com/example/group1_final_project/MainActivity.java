@@ -117,9 +117,16 @@ public class MainActivity extends AppCompatActivity {
     private void setupDrawer() {
 
         binding.btnMenu.setOnClickListener(v -> {
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                            getSystemService(INPUT_METHOD_SERVICE);
+
+            imm.hideSoftInputFromWindow(binding.etMessage.getWindowToken(), 0);
+
+            binding.etMessage.clearFocus();
+
             binding.drawerLayout.openDrawer(GravityCompat.START);
         });
-
         binding.btnSettings.setOnClickListener(v -> {
             binding.drawerLayout.closeDrawer(GravityCompat.START);
 
