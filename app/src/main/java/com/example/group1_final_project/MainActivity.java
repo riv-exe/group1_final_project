@@ -105,6 +105,38 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
         });
+
+        binding.btnNewConversation.setOnClickListener(v -> {
+            viewModel.startNewConversation();
+            binding.drawerLayout.closeDrawer(GravityCompat.START);
+        });
+
+
+        ConversationAdapter conversationAdapter = new ConversationAdapter(
+                conversation -> {
+                    autoScroll = true;
+                    viewModel.loadConversation(conversation.getId());
+                    binding.drawerLayout.closeDrawer(GravityCompat.START);
+                },
+                conversation -> {
+                    new androidx.appcompat.app.AlertDialog.Builder(this)
+                            .setTitle("Delete conversation?")
+                            .setMessage("\"" + conversation.getTitle() + "\" will be permanently deleted.")
+                            .setPositiveButton("Delete", (dialog, which) ->
+                                    viewModel.deleteConversation(conversation.getId()))
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                }
+        );
+
+        binding.rvConversations.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        binding.rvConversations.setAdapter(conversationAdapter);
+
+        viewModel.getConversations().observe(this, conversationAdapter::setConversations);
+        viewModel.loadConversations();
     }
 
     private void updateProfile() {

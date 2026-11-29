@@ -6,14 +6,14 @@ public class TODOs extends AppCompatActivity {
 //    (Kung ano lang magawa & mapagtripan)
 
 //    UI:
-//    1. Finalize Chat UI
+//    1. Finalize Chat UI /
 //    2. Finalize the Drawer/Sideabar UI
 //    3. Create Profile Page
 //    4. Implement Dark & Light Mode
 //    5. Clean and organize the project resource (Remove unused dependencies, vector/image assets, etc)
 
 //    Authentication:
-//    1. Account Deletion
+//    1. Account Deletion /
 
 //    Chat Features:
 //    1. Implement Chat History (Can load previous conversation)

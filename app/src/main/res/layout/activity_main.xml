@@ -294,6 +294,15 @@
 
             </LinearLayout>
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnNewConversation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_border"
+                android:text="-- New Chat --"
+                android:textColor="@color/black"
+                android:layout_marginTop="10dp"/>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -302,9 +311,11 @@
                 android:text="Chats"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:textSize="16sp" />
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"/>
 
-            <View
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvConversations"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />

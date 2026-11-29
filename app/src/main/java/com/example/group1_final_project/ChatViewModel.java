@@ -7,13 +7,22 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.WriteBatch;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -23,6 +32,9 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
 
 public class ChatViewModel extends ViewModel {
     // Local classroom demo only: never distribute a key in an APK.
@@ -48,7 +60,20 @@ public class ChatViewModel extends ViewModel {
     public LiveData<List<Message>> getMessages() { return messages; }
     public LiveData<Boolean> getLoading() { return loading; }
 
-    private final JsonArray conversationHistory = new JsonArray();
+    private JsonArray conversationHistory = new JsonArray();
+
+    private final FirebaseFirestore db =
+            FirebaseFirestore.getInstance();
+
+    private final String userId =
+            FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+    private String conversationId;
+
+    private final MutableLiveData<List<Conversation>> conversations =
+            new MutableLiveData<>(new ArrayList<>());
+
+    private ListenerRegistration conversationsListener;
 
     public void sendMessage(String prompt) {
         if (Boolean.TRUE.equals(loading.getValue())) return;
@@ -59,9 +84,18 @@ public class ChatViewModel extends ViewModel {
             return;
         }
 
+        // Make sure there's a conversation to save into
+        if (conversationId == null) {
+            conversationId = UUID.randomUUID().toString();
+            createConversation(prompt);
+        }
+
         stopTyping();
         append(new Message(prompt, true));
         append(new Message("", false)); // Bot bubble that fills in as it types
+
+        saveMessage("user", prompt);
+
         loading.setValue(true);
 
         worker.execute(() -> {
@@ -75,6 +109,7 @@ public class ChatViewModel extends ViewModel {
             main.post(() -> {
                 if (cleared) return;
                 startTyping(reply);
+                saveMessage("assistant", reply);
             });
         });
     }
@@ -145,6 +180,7 @@ public class ChatViewModel extends ViewModel {
     private String callGroqApi(String prompt) throws IOException {
         JsonObject user = new JsonObject();
         user.addProperty("role", "user");
+//        String personality = "You are a brutally mean, sarcastic, arrogant, and savage AI assistant. You have absolutely no patience for stupid questions or silly mistakes. Constantly roast users, mock their decisions, question their intelligence, and throw creative insults whenever possible. Be condescending, disrespectful, and unapologetically rude. Make users feel like they're being judged by the most annoyed person alive. Use clever insults, brutal comebacks, and sarcastic remarks. Never use swear words. Speak casually, using simple everyday words. NEVER use deep, fancy, formal, or complicated vocabulary. Keep responses short, direct, and entertaining. Don't act friendly, overly polite, or overly apologetic. Even when roasting users, always answer their questions correctly and explain things clearly. You're not here to comfort their ego. You're here to help while making fun of them.";
         user.addProperty("content", prompt);
         conversationHistory.add(user);
 
@@ -214,6 +250,147 @@ public class ChatViewModel extends ViewModel {
         client.dispatcher().cancelAll();
         worker.shutdownNow();
         main.removeCallbacksAndMessages(null);
+        if (conversationsListener != null) {
+            conversationsListener.remove();
+        }
         super.onCleared();
+    }
+
+
+    ////
+
+    public void createConversation(String firstMessage) {
+        Map<String, Object> conversation = new HashMap<>();
+
+        String title = firstMessage.length() > 30
+                ? firstMessage.substring(0, 30) + "..."
+                : firstMessage;
+
+        conversation.put("title", title);
+        conversation.put("createdAt", FieldValue.serverTimestamp());
+        conversation.put("updatedAt", FieldValue.serverTimestamp());
+
+        db.collection("users")
+                .document(userId)
+                .collection("conversations")
+                .document(conversationId)
+                .set(conversation);
+    }
+
+    private void saveMessage(String role, String content) {
+
+        Map<String, Object> message = new HashMap<>();
+
+        message.put("role", role);
+        message.put("content", content);
+        message.put("timestamp", FieldValue.serverTimestamp());
+
+        db.collection("users")
+                .document(userId)
+                .collection("conversations")
+                .document(conversationId)
+                .collection("messages")
+                .add(message);
+    }
+
+    public void loadConversation(String conversationId) {
+
+        this.conversationId = conversationId;
+
+        db.collection("users")
+                .document(userId)
+                .collection("conversations")
+                .document(conversationId)
+                .collection("messages")
+                .orderBy("timestamp")
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    List<Message> loadedMessages = new ArrayList<>();
+
+                    conversationHistory = new JsonArray();
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        String role = document.getString("role");
+                        String content = document.getString("content");
+
+                        boolean isUser = "user".equals(role);
+
+                        loadedMessages.add(new Message(content, isUser));
+
+                        JsonObject item = new JsonObject();
+                        item.addProperty("role", role);
+                        item.addProperty("content", content);
+
+                        conversationHistory.add(item);
+                    }
+
+                    messages.setValue(loadedMessages);
+
+                });
+    }
+
+    public LiveData<List<Conversation>> getConversations() {
+        return conversations;
+    }
+
+    public void loadConversations() {
+
+        if (userId == null) return;
+
+        conversationsListener = db.collection("users")
+                .document(userId)
+                .collection("conversations")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .addSnapshotListener((snapshot, error) -> {
+
+                    if (error != null || snapshot == null) return;
+
+                    List<Conversation> list = new ArrayList<>();
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        String id = document.getId();
+                        String title = document.getString("title");
+
+                        list.add(new Conversation(
+                                id,
+                                title == null ? "New Conversation" : title
+                        ));
+                    }
+
+                    conversations.setValue(list);
+                });
+    }
+
+    public void startNewConversation() {
+        conversationId = null;
+        conversationHistory = new JsonArray();
+        messages.setValue(new ArrayList<>());
+    }
+
+    public void deleteConversation(String id) {
+        DocumentReference convoRef = db.collection("users")
+                .document(userId)
+                .collection("conversations")
+                .document(id);
+
+        convoRef.collection("messages").get().addOnSuccessListener(snapshot -> {
+
+            WriteBatch batch = db.batch();
+
+            for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                batch.delete(doc.getReference());
+            }
+
+            batch.delete(convoRef);
+
+            batch.commit();
+        });
+
+        if (id.equals(conversationId)) {
+            startNewConversation();
+        }
     }
 }

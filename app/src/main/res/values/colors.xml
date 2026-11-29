@@ -8,7 +8,8 @@
     <color name="yellow_light">#FFF9E68A</color>
     <color name="yellow_primary">#FFF4C542</color>
     <color name="yellow_dark">#FFD4A11E</color>
-    <color name="accent">#587fb1</color>
+<!--    <color name="accent">#587fb1</color>-->
+    <color name="accent">#000000</color>
     <!-- White/Gray shades -->
     <color name="white">#FFFFFFFF</color>
     <color name="gray_light">#FFF5F5F5</color>
