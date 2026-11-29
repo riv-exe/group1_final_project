@@ -2,6 +2,8 @@ package com.example.group1_final_project;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Toast;
 
@@ -26,6 +28,8 @@ public class MainActivity extends AppCompatActivity {
     private AuthViewModel authViewModel;
     private FirebaseAuth auth;
     private boolean autoScroll = true;
+    private boolean hasMessages = false;
+    private boolean isLoading = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,13 +70,29 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        binding.btnSend.setEnabled(false);
+
+        binding.etMessage.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                updateEmptyStateViews(true);
+                updateSendButtonState();
+            }
+        });
+
         viewModel.getMessages().observe(this, messages -> {
             adapter.submitMessages(messages);
 
-            boolean hasMessages = messages != null && !messages.isEmpty();
-            int emptyVisibility = hasMessages ? View.GONE : View.VISIBLE;
-            binding.tvEmptylogo.setVisibility(emptyVisibility);
-            binding.tvEmptyPrompt.setVisibility(emptyVisibility);
+            hasMessages = messages != null && !messages.isEmpty();
+            updateEmptyStateViews(true);
 
             if (hasMessages && autoScroll) {
                 binding.rvChat.scrollToPosition(messages.size() - 1);
@@ -80,8 +100,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         viewModel.getLoading().observe(this, loading -> {
-            boolean busy = Boolean.TRUE.equals(loading);
-            binding.btnSend.setEnabled(!busy);
+            isLoading = Boolean.TRUE.equals(loading);
+            updateSendButtonState();
         });
 
         binding.btnSend.setOnClickListener(view -> {
@@ -90,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
             if (message.isEmpty()) {
                 Toast.makeText(this, "Please enter a message",
                         Toast.LENGTH_SHORT).show();
+                updateSendButtonState();
                 return;
             }
 
@@ -110,7 +131,6 @@ public class MainActivity extends AppCompatActivity {
             viewModel.startNewConversation();
             binding.drawerLayout.closeDrawer(GravityCompat.START);
         });
-
 
         ConversationAdapter conversationAdapter = new ConversationAdapter(
                 conversation -> {
@@ -137,6 +157,55 @@ public class MainActivity extends AppCompatActivity {
 
         viewModel.getConversations().observe(this, conversationAdapter::setConversations);
         viewModel.loadConversations();
+    }
+
+    private boolean hasDraftText() {
+        CharSequence text = binding.etMessage.getText();
+        return text != null && text.toString().trim().length() > 0;
+    }
+
+    private void updateSendButtonState() {
+        boolean canSend = !isLoading && hasDraftText();
+        binding.btnSend.setEnabled(canSend);
+        binding.btnSend.setAlpha(canSend ? 1.0f : 0.70f);
+    }
+
+    private void updateEmptyStateViews(boolean animate) {
+        boolean shouldShowEmpty = !hasMessages && !hasDraftText();
+        setViewFadeVisibility(binding.tvEmptylogo, shouldShowEmpty, animate);
+        setViewFadeVisibility(binding.tvEmptyPrompt, shouldShowEmpty, animate);
+    }
+
+    private void setViewFadeVisibility(View view, boolean visible, boolean animate) {
+        long duration = animate ? 180L : 0L;
+        view.animate().cancel();
+
+        if (visible) {
+            if (view.getVisibility() != View.VISIBLE) {
+                view.setAlpha(0f);
+                view.setVisibility(View.VISIBLE);
+            }
+            view.animate()
+                    .alpha(1f)
+                    .setDuration(duration)
+                    .withEndAction(null)
+                    .start();
+        } else {
+            if (view.getVisibility() != View.VISIBLE) {
+                view.setAlpha(0f);
+                view.setVisibility(View.GONE);
+                return;
+            }
+            view.animate()
+                    .alpha(0f)
+                    .setDuration(duration)
+                    .withEndAction(() -> {
+                        if (!hasMessages && !hasDraftText()) {
+                            view.setVisibility(View.GONE);
+                        }
+                    })
+                    .start();
+        }
     }
 
     private void updateProfile() {
