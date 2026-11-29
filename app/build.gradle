@@ -66,4 +66,7 @@ dependencies {
 
     //image loading library
     implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    //text
+    implementation 'io.noties.markwon:core:4.6.2'
 }
