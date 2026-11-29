@@ -23,10 +23,15 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+
 public class ChatViewModel extends ViewModel {
     // Local classroom demo only: never distribute a key in an APK.
     private static final String API_KEY = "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";
     private static final String MODEL = "openai/gpt-oss-20b";
+
+    private static final long MIN_DELAY_MS = 18L;
+    private static final long MAX_DELAY_MS = 90L;
+
     private final MutableLiveData<List<Message>> messages =
             new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Boolean> loading =
@@ -35,8 +40,11 @@ public class ChatViewModel extends ViewModel {
             Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile boolean cleared;
+    private Runnable typingRunnable;
+
     private final OkHttpClient client = new OkHttpClient.Builder()
             .callTimeout(60, TimeUnit.SECONDS).build();
+
     public LiveData<List<Message>> getMessages() { return messages; }
     public LiveData<Boolean> getLoading() { return loading; }
 
@@ -46,44 +54,112 @@ public class ChatViewModel extends ViewModel {
         if (Boolean.TRUE.equals(loading.getValue())) return;
         if (prompt.trim().isEmpty()) return;
 
-        if (API_KEY.equals(null)) {
+        if (API_KEY == null || API_KEY.trim().isEmpty()) {
             append(new Message("Set your Groq API key first.", false));
             return;
         }
 
+        stopTyping();
         append(new Message(prompt, true));
+        append(new Message("", false)); // Bot bubble that fills in as it types
         loading.setValue(true);
 
         worker.execute(() -> {
             String result;
-            try { result = callGroqApi(prompt); }
-            catch (Exception e) {
+            try {
+                result = callGroqApi(prompt);
+            } catch (Exception e) {
                 result = "Request failed: " + e.getMessage();
             }
             final String reply = result;
             main.post(() -> {
                 if (cleared) return;
-                append(new Message(reply, false));
-                loading.setValue(false);
+                startTyping(reply);
             });
         });
     }
+
+    private void startTyping(String fullText) {
+        stopTyping();
+
+        final int length = fullText.length();
+        final int stepSize = length > 600 ? 4 : (length > 250 ? 3 : 2);
+        final int[] index = {0};
+
+        typingRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (cleared) return;
+
+                int next = Math.min(index[0] + stepSize, length);
+                if (next < length) {
+                    int space = fullText.indexOf(' ', next);
+                    if (space != -1 && space - next <= 4) {
+                        next = space + 1;
+                    }
+                }
+
+                index[0] = next;
+                updateLastMessage(fullText.substring(0, index[0]));
+
+                if (index[0] < length) {
+                    main.postDelayed(this, getDelayForChar(fullText.charAt(index[0] - 1)));
+                } else {
+                    typingRunnable = null;
+                    loading.setValue(false);
+                }
+            }
+        };
+
+        main.post(typingRunnable);
+    }
+
+    private long getDelayForChar(char c) {
+        if (c == '.' || c == '!' || c == '?' || c == '\n') {
+            return MAX_DELAY_MS;
+        }
+        if (c == ',' || c == ';' || c == ':') {
+            return 50L;
+        }
+        return MIN_DELAY_MS;
+    }
+
+    private void updateLastMessage(String text) {
+        List<Message> current = messages.getValue();
+        if (current == null || current.isEmpty()) return;
+
+        List<Message> next = new ArrayList<>(current);
+        int lastIndex = next.size() - 1;
+        Message last = next.get(lastIndex);
+        next.set(lastIndex, new Message(text, last.isUser()));
+        messages.setValue(next);
+    }
+
+    private void stopTyping() {
+        if (typingRunnable != null) {
+            main.removeCallbacks(typingRunnable);
+            typingRunnable = null;
+        }
+    }
+
     private String callGroqApi(String prompt) throws IOException {
         JsonObject user = new JsonObject();
         user.addProperty("role", "user");
         user.addProperty("content", prompt);
         conversationHistory.add(user);
+
         JsonObject json = new JsonObject();
         json.addProperty("model", MODEL);
         json.add("messages", conversationHistory);
         json.addProperty("max_completion_tokens", 2048);
+
         RequestBody body = RequestBody.create(json.toString(),
                 MediaType.get("application/json; charset=utf-8"));
         Request request = new Request.Builder()
-
                 .url("https://api.groq.com/openai/v1/chat/completions")
                 .header("Authorization", "Bearer " + API_KEY)
                 .post(body).build();
+
         try (Response response = client.newCall(request).execute()) {
             if (!response.isSuccessful()) {
                 int status = response.code();
@@ -108,10 +184,8 @@ public class ChatViewModel extends ViewModel {
                     throw new IOException("Empty answer. Try again.");
 
                 JsonObject assistant = new JsonObject();
-
                 assistant.addProperty("role", "assistant");
                 assistant.addProperty("content", answer);
-
                 conversationHistory.add(assistant);
 
                 while (conversationHistory.size() > 20) {
@@ -125,13 +199,18 @@ public class ChatViewModel extends ViewModel {
             }
         }
     }
+
     private void append(Message message) {
-        List<Message> next = new ArrayList<>(messages.getValue());
+        List<Message> current = messages.getValue();
+        List<Message> next = current == null ? new ArrayList<>() : new ArrayList<>(current);
         next.add(message);
         messages.setValue(next);
     }
-    @Override protected void onCleared() {
+
+    @Override
+    protected void onCleared() {
         cleared = true;
+        stopTyping();
         client.dispatcher().cancelAll();
         worker.shutdownNow();
         main.removeCallbacksAndMessages(null);
