@@ -2,6 +2,8 @@ package com.example.group1_final_project;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Toast;
 
@@ -21,8 +23,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
-import android.text.Editable;
-import android.text.TextWatcher;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -30,7 +30,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
-
 
     // Google Sign Up Launcher (for new account creation)
     private final ActivityResultLauncher<Intent> googleSignUpLauncher =
@@ -87,7 +86,6 @@ public class LoginActivity extends AppCompatActivity {
         // Clear previous errors before validating again
         binding.tilEmail.setError(null);
         binding.tilPassword.setError(null);
-        binding.tvError.setVisibility(View.GONE);
 
         boolean isValid = true;
 
@@ -133,7 +131,6 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        // Back to GetStartedActivity
         // Back button
         binding.btnBack.setOnClickListener(v -> finish());
 
@@ -151,8 +148,6 @@ public class LoginActivity extends AppCompatActivity {
         binding.tvSignUp.setOnClickListener(v ->
                 startActivity(new Intent(this, SignUpActivity.class)));
     }
-
-
 
     private void observeAuthState() {
         authViewModel.getAuthState().observe(this, state -> {
@@ -183,10 +178,25 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void showError(@NonNull String message) {
-        binding.tvError.setText(message);
-        binding.tvError.setVisibility(View.VISIBLE);
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        String displayMessage = isInvalidCredentialsMessage(message)
+                ? "Incorrect email or password"
+                : message;
 
+        binding.tilEmail.setError(" ");
+        View emailErrorView = binding.tilEmail.findViewById(
+                com.google.android.material.R.id.textinput_error);
+        if (emailErrorView != null) {
+            emailErrorView.setVisibility(View.GONE);
+        }
+
+        binding.tilPassword.setError(displayMessage);
+        Toast.makeText(this, displayMessage, Toast.LENGTH_LONG).show();
     }
 
+    private boolean isInvalidCredentialsMessage(@NonNull String message) {
+        String lower = message.toLowerCase();
+        return lower.contains("auth credential")
+                || lower.contains("credential is incorrect")
+                || lower.contains("malformed or has expired");
+    }
 }

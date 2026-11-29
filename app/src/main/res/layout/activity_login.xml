@@ -114,7 +114,7 @@
             app:errorTextColor="@color/error_red"
             app:expandedHintEnabled="false"
             app:hintTextColor="@color/accent"
-            app:layout_constraintBottom_toTopOf="@id/tvError"
+            app:layout_constraintBottom_toTopOf="@id/btnSignIn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilEmail">
@@ -128,28 +128,12 @@
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
-            android:id="@+id/tvError"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textAlignment="center"
-            android:textColor="@android:color/holo_red_dark"
-            android:textSize="13sp"
-            android:visibility="invisible"
-            app:layout_constraintBottom_toTopOf="@id/btnSignIn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilPassword" />
-
         <!-- Sign In Button -->
-
-        <!-- OR Divider -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSignIn"
             android:layout_width="0dp"
             android:layout_height="54dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_btn_dark_pill"
             android:text="Sign In"
             android:textAllCaps="false"
@@ -159,8 +143,9 @@
             app:layout_constraintBottom_toTopOf="@id/dividerContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvError" />
+            app:layout_constraintTop_toBottomOf="@id/tilPassword" />
 
+        <!-- OR Divider -->
         <LinearLayout
             android:id="@+id/dividerContainer"
             android:layout_width="0dp"
