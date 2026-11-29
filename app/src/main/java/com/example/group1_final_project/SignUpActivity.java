@@ -89,6 +89,7 @@ public class SignUpActivity extends AppCompatActivity {
         authViewModel.getAuthState().observe(this, state -> {
             if (state instanceof AuthState.Loading) {
                 binding.progressBar.setVisibility(View.VISIBLE);
+                binding.btnSignUp.setVisibility(View.INVISIBLE);
                 binding.btnSignUp.setEnabled(false);
 
             } else if (state instanceof AuthState.Success) {
@@ -102,6 +103,7 @@ public class SignUpActivity extends AppCompatActivity {
 
             } else if (state instanceof AuthState.Error) {
                 binding.progressBar.setVisibility(View.GONE);
+                binding.btnSignUp.setVisibility(View.VISIBLE);
                 binding.btnSignUp.setEnabled(true);
                 showError(((AuthState.Error) state).getMessage());
             }

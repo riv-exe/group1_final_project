@@ -1,5 +1,6 @@
 package com.example.group1_final_project.utils;
 
+import android.util.Log;
 import android.util.Patterns;
 
 import androidx.annotation.NonNull;
@@ -12,6 +13,8 @@ public final class Validation {
 
     @NonNull
     public static ValidationResult validateEmail(@NonNull String email) {
+        Log.d("SIGNUP_EMAIL", "[" + email + "]");
+        Log.d("SIGNUP_LENGTH", String.valueOf(email.length()));
         if (email.isEmpty()) {
             return new ValidationResult.Error("Email cannot be empty");
         } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
