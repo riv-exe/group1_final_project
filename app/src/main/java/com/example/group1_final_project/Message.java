@@ -3,15 +3,22 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 public class Message {
-    private final String content;
+    private final String text;
     private final boolean user;
     private final long timestamp;
-    public Message(String content, boolean user) {
-        this.content = content;
-        this.user = user;
-        timestamp = System.currentTimeMillis();
+
+    public Message(String text, boolean user) {
+        this(text, user, System.currentTimeMillis());
     }
-    public String getContent() { return content; }
+
+    public Message(String text, boolean user, long timestamp) {
+        this.text = text;
+        this.user = user;
+        this.timestamp = timestamp;
+    }
+
+    public long getTimestamp() { return timestamp; }
+    public String getContent() { return text; }
     public boolean isUser() { return user; }
     public String getFormattedTime() {
         return new SimpleDateFormat("hh:mm a", Locale.getDefault())
