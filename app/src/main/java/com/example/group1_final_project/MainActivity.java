@@ -31,9 +31,12 @@ public class MainActivity extends AppCompatActivity {
     private boolean hasMessages = false;
     private boolean isLoading = false;
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -43,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        auth = FirebaseAuth.getInstance();
         viewModel = new ViewModelProvider(this).get(ChatViewModel.class);
         adapter = new ChatAdapter();
 
@@ -120,12 +124,20 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setupDrawer();
+        loadUserData();
         updateProfile();
+
 
         binding.profile.setOnClickListener(v -> {
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
         });
+
+        binding.btnNewConversationOnHome.setOnClickListener(v -> {
+            viewModel.startNewConversation();
+            binding.drawerLayout.closeDrawer(GravityCompat.START);
+        });
+
 
         binding.btnNewConversation.setOnClickListener(v -> {
             viewModel.startNewConversation();
@@ -153,10 +165,20 @@ public class MainActivity extends AppCompatActivity {
                 new LinearLayoutManager(this)
         );
 
+
+
+
+
+
+
+
+
         binding.rvConversations.setAdapter(conversationAdapter);
 
         viewModel.getConversations().observe(this, conversationAdapter::setConversations);
         viewModel.loadConversations();
+
+
     }
 
     private boolean hasDraftText() {
@@ -168,6 +190,18 @@ public class MainActivity extends AppCompatActivity {
         boolean canSend = !isLoading && hasDraftText();
         binding.btnSend.setEnabled(canSend);
         binding.btnSend.setAlpha(canSend ? 1.0f : 0.70f);
+    }
+
+
+    private void setMessageInputEnabled(boolean enabled) {
+        binding.etMessage.setEnabled(enabled);
+        binding.etMessage.setFocusable(enabled);
+        binding.etMessage.setFocusableInTouchMode(enabled);
+        binding.btnSend.setEnabled(enabled && !isLoading && hasDraftText());
+
+        if (!enabled) {
+            binding.etMessage.clearFocus();
+        }
     }
 
     private void updateEmptyStateViews(boolean animate) {
@@ -246,6 +280,36 @@ public class MainActivity extends AppCompatActivity {
         binding.btnSettings.setOnClickListener(v ->
                 binding.drawerLayout.closeDrawer(GravityCompat.START));
 
+
+        binding.drawerLayout.addDrawerListener(new androidx.drawerlayout.widget.DrawerLayout.DrawerListener() {
+            @Override
+            public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
+                if (slideOffset > 0.05f) {
+                    setMessageInputEnabled(false);
+                }
+            }
+
+            @Override
+            public void onDrawerOpened(@NonNull View drawerView) {
+                setMessageInputEnabled(false);
+            }
+
+            @Override
+            public void onDrawerClosed(@NonNull View drawerView) {
+                setMessageInputEnabled(true);
+            }
+
+            @Override
+            public void onDrawerStateChanged(int newState) {
+                if (newState == androidx.drawerlayout.widget.DrawerLayout.STATE_IDLE
+                        && !binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    setMessageInputEnabled(true);
+                }
+            }
+        });
+
+
+
 //        binding.btnLogout.setOnClickListener(v -> {
 //            authViewModel.signOut();
 //
@@ -257,4 +321,40 @@ public class MainActivity extends AppCompatActivity {
 //            finish();
 //        });
     }
+
+
+    private void loadUserData() {
+        FirebaseUser currentUser = auth.getCurrentUser();
+        if (currentUser == null) {
+            return;
+        }
+
+        authViewModel.getUserData(currentUser.getUid(), userData -> {
+            if (userData == null || isFinishing() || isDestroyed()) {
+                return;
+            }
+
+            binding.nameDrawerMain.setText(userData.getName());
+
+            String profileUrl = userData.getProfileUrl();
+            if (profileUrl != null && !profileUrl.isEmpty()) {
+                Glide.with(this)
+                        .load(profileUrl)
+                        .placeholder(R.drawable.default_profile)
+                        .error(R.drawable.default_profile)
+                        .into(binding.profile);
+            } else {
+                binding.profile.setImageResource(R.drawable.default_profile);
+            }
+        });
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadUserData();
+    }
+
+
 }

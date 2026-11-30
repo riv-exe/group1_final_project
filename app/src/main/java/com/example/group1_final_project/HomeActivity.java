@@ -25,6 +25,8 @@ public class HomeActivity extends AppCompatActivity {
     private AuthViewModel authViewModel;
     private FirebaseAuth auth;
 
+
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
