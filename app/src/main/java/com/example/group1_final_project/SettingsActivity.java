@@ -9,16 +9,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
-import com.example.group1_final_project.databinding.ActivityHomeBinding;
 import com.example.group1_final_project.databinding.ActivitySettingsBinding;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -50,9 +46,16 @@ public class SettingsActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        binding.rowSecurity.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SecurityActivity.class);
+            startActivity(intent);
+        });
+
         binding.logout.setOnClickListener(v -> {
             authViewModel.signOut();
         });
+
+
     }
 
     private void loadUserData() {

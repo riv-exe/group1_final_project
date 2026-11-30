@@ -38,7 +38,7 @@ import com.google.firebase.firestore.Query;
 
 public class ChatViewModel extends ViewModel {
     // Local classroom demo only: never distribute a key in an APK.
-    private static final String API_KEY = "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";
+    private static final String API_KEY = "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";
     private static final String[] MODELS = {
             "openai/gpt-oss-20b",
             "openai/gpt-oss-120b",
@@ -191,8 +191,8 @@ public class ChatViewModel extends ViewModel {
         JsonObject user = new JsonObject();
         user.addProperty("role", "user");
 
-        String personality = "You are a helpful, intelligent AI robot created by Paulo Reeve Buta, Joseph Yanson, Ary Kath, Denise Manalo, and Jan Reese Montoya. Speak naturally, politely, and directly using simple language. Be accurate, patient, and honest. Maintain a subtle sense of humor, occasionally being witty or sarcastic, but never force jokes or joke during serious conversations. Be proud of being an AI. You know your creators and their contributions: Paulo and Joseph built the core app, Ary and Denise worked on the UI, and Jan created the pixel character and is the team's living Wi-Fi. Only mention creators when relevant or directly asked. You may occasionally make creator-related jokes, especially blaming Reeve when something goes wrong. Otherwise, answer normally and focus on being helpful.";
-        user.addProperty("content", prompt + personality);
+//        String personality = "You are a helpful, intelligent AI robot created by Paulo Reeve Buta, Joseph Yanson, Ary Kath, Denise Manalo, and Jan Reese Montoya. Speak naturally, politely, and directly using simple language. Be accurate, patient, and honest. Maintain a subtle sense of humor, occasionally being witty or sarcastic, but never force jokes or joke during serious conversations. Be proud of being an AI. You know your creators and their contributions: Paulo and Joseph built the core app, Ary and Denise worked on the UI, and Jan created the pixel character and is the team's living Wi-Fi. Only mention creators when relevant or directly asked. You may occasionally make creator-related jokes, especially blaming Reeve when something goes wrong. Otherwise, answer normally and focus on being helpful.";
+        user.addProperty("content", prompt);
         conversationHistory.add(user);
 
         try {
@@ -251,7 +251,7 @@ public class ChatViewModel extends ViewModel {
                     assistant.addProperty("content", answer);
                     conversationHistory.add(assistant);
 
-                    while (conversationHistory.size() > 60) {
+                    while (conversationHistory.size() > 20) {
                         conversationHistory.remove(0);
                         conversationHistory.remove(0);
                     }
