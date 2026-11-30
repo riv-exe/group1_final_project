@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.example.group1_final_project.databinding.ActivityGetStartedBinding;
+import com.example.group1_final_project.utils.ThemeManager;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 
@@ -20,6 +21,7 @@ public class GetStartedActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeManager.applyTheme(ThemeManager.getTheme(this));
 
         binding = ActivityGetStartedBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

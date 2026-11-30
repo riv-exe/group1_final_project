@@ -6,7 +6,7 @@
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/bg_primary">
 
 
 
@@ -62,7 +62,7 @@
                 android:src="@drawable/ic_menu"
                 android:padding="5dp"
                 android:scaleType="centerInside"
-
+                app:tint="@color/content_primary"
                 android:contentDescription="Open navigation menu" />
 
             <Space
@@ -80,7 +80,7 @@
                 android:clipToOutline="true"
                 android:padding="12dp"
                 android:contentDescription="User profile"
-                app:tint="@color/black"/>
+                app:tint="@color/content_primary"/>
 
         </LinearLayout>
 
@@ -131,7 +131,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="What can I help with?"
-            android:textColor="#181818"
+            android:textColor="@color/text_prompt"
             android:textSize="24sp"
             android:fontFamily="sans-serif"
             app:layout_constraintTop_toTopOf="@id/rvChat"
@@ -168,8 +168,8 @@
                 android:layout_marginEnd="8dp"
                 android:background="@android:color/transparent"
                 android:hint="Ask Prompt-O..."
-                android:textColorHint="#8E8E93"
-                android:textColor="#111111"
+                android:textColorHint="@color/text_hint"
+                android:textColor="@color/text_input"
                 android:textSize="16sp"
                 android:maxLines="4"
                 android:inputType="textCapSentences|textMultiLine" />
@@ -183,7 +183,7 @@
                 android:src="@drawable/ic_baseline_send_24"
                 android:scaleType="centerInside"
                 android:padding="10dp"
-                app:tint="#FFFFFF"
+                app:tint="@color/send_icon"
                 android:contentDescription="Send message" />
 
         </LinearLayout>
@@ -198,7 +198,7 @@
         android:layout_height="match_parent"
 
         android:orientation="vertical"
-        android:background="#FFFFFF"
+        android:background="@color/bg_primary"
         android:layout_gravity="start"
         >
 
@@ -212,7 +212,7 @@
             android:paddingBottom="8dp"
             android:text="@string/app_name"
             android:textSize="25sp"
-            android:textColor="@color/black"
+            android:textColor="@color/content_primary"
             android:textStyle="bold" />
 
         <!-- Scrollable Content (Actions + Chats Header + Conversations) with Top & Bottom Fade -->
@@ -252,13 +252,13 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_new_chat"
-                            app:tint="@color/black"/>
+                            app:tint="@color/content_primary"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="New Chat"
-                            android:textColor="@color/black"
+                            android:textColor="@color/content_primary"
                             android:textStyle="bold"
                             android:textSize="16sp"
                             android:layout_marginStart="16dp" />
@@ -281,13 +281,14 @@
                         <ImageView
                             android:layout_width="22dp"
                             android:layout_height="22dp"
-                            android:src="@drawable/ic_terms" />
+                            android:src="@drawable/ic_terms"
+                            app:tint="@color/content_primary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dev Info"
-                            android:textColor="@color/black"
+                            android:textColor="@color/content_primary"
                             android:textStyle="bold"
                             android:textSize="16sp"
                             android:layout_marginStart="16dp" />
@@ -301,7 +302,7 @@
                         android:layout_marginTop="20dp"
                         android:layout_marginBottom="8dp"
                         android:text="Chats"
-                        android:textColor="@color/black"
+                        android:textColor="@color/content_primary"
                         android:textStyle="bold"
                         android:textSize="18sp" />
 
@@ -369,7 +370,7 @@
                     android:text="Username"
                     android:textSize="18dp"
                     android:paddingLeft="10dp"
-                    android:textColor="@color/black"
+                    android:textColor="@color/content_primary"
 
                     android:layout_gravity="center"/>
 
@@ -388,7 +389,8 @@
                     <ImageView
                         android:layout_width="22dp"
                         android:layout_height="22dp"
-                        android:src="@drawable/ic_settings" />
+                        android:src="@drawable/ic_settings"
+                        app:tint="@color/content_primary" />
 
 
                 </LinearLayout>
@@ -405,12 +407,12 @@
             android:paddingTop="5dp"
             android:paddingBottom="15dp"
             android:text="Prompt-O can make mistake, please forgive it"
-            android:textColor="#94424242"
+            android:textColor="@color/text_footer"
             android:textSize="10sp"
             android:visibility="visible"
             />
 
-        </LinearLayout>
+    </LinearLayout>
 
 
 </androidx.drawerlayout.widget.DrawerLayout>

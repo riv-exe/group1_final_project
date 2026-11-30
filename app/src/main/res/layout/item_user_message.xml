@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_user_message"
         android:padding="14dp"
-        android:textColor="@color/black"
+        android:textColor="@color/content_primary"
         android:textSize="15sp"
         android:lineSpacingExtra="4dp"
         android:layout_gravity="end"

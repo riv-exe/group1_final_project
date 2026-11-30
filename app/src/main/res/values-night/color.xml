@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_primary">#121212</color>
+    <color name="bg_primary_transparent">#00121212</color>
+    <color name="content_primary">#ECECEC</color>
+    <color name="text_prompt">#ECECEC</color>
+    <color name="text_input">#ECECEC</color>
+    <color name="text_hint">#8E8E93</color>
+    <color name="text_footer">#94B0B0B0</color>
+    <color name="send_icon">#121212</color>
+
+    <color name="surface_pill">#2A2A2E</color>
+    <color name="surface_soft">#2A2A2E</color>
+    <color name="send_bg">#ECECEC</color>
+
+    <!-- Fade gradients -->
+    <color name="fade_top_start">#FF121212</color>
+    <color name="fade_top_center">#EB121212</color>
+    <color name="fade_bottom_start">#F5121212</color>
+    <color name="fade_bottom_center">#A0121212</color>
+    <color name="fade_end">#00121212</color>
+
+    <color name="chat_pill">#2A2A2E</color>
+    <color name="stroke_pill">#3A3A40</color>
+
+    <!-- Send button -->
+    <color name="btn_pill_start">#D2D2D8</color>
+    <color name="btn_pill_center">#B8B8C0</color>
+    <color name="btn_pill_end">#9C9CA6</color>
+    <color name="btn_pill_stroke">#80808A</color>
+
+    <!--    Settings-->
+    <color name="settings_text_primary">#ECECEC</color>
+    <color name="settings_text_secondary">#A1A1AE</color>
+    <color name="settings_text_tertiary">#7C7C89</color>
+    <color name="settings_chevron">#5C5C66</color>
+    <color name="settings_card">#1C1C1F</color>
+    <color name="settings_card_stroke">#2E2E33</color>
+    <color name="settings_divider">#2A2A2F</color>
+    <color name="settings_avatar_bg">#2A2A2E</color>
+    <color name="settings_avatar_stroke">#3A3A40</color>
+    <color name="settings_logout">#FF6B6F</color>
+
+    <color name="welcome_subtitle">#8E8E93</color>
+    <color name="btn_pill_text">#121212</color>
+    <color name="btn_outline_stroke">#ECECEC</color>
+</resources>

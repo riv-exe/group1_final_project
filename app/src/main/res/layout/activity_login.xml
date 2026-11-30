@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bg_primary"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -20,6 +20,7 @@
             android:padding="5dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
+            app:tint="@color/content_primary"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -31,7 +32,7 @@
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="Welcome Back!"
-            android:textColor="#111111"
+            android:textColor="@color/content_primary"
             android:textSize="28sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@id/tvWelcomeSubtitle"
@@ -47,7 +48,7 @@
             android:layout_marginTop="4dp"
             android:text="Hope back in where you left off"
             android:textAlignment="center"
-            android:textColor="#7A7A82"
+            android:textColor="@color/settings_text_secondary"
             android:textSize="13sp"
             app:layout_constraintBottom_toTopOf="@id/tilEmail"
             app:layout_constraintEnd_toEndOf="parent"
@@ -62,13 +63,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:hint="Email Address"
-            android:textColorHint="#7A7A7A"
+            android:textColorHint="@color/text_hint"
             app:boxBackgroundMode="outline"
             app:boxCornerRadiusBottomEnd="16dp"
             app:boxCornerRadiusBottomStart="16dp"
             app:boxCornerRadiusTopEnd="16dp"
             app:boxCornerRadiusTopStart="16dp"
-            app:boxStrokeColor="@color/accent"
+            app:boxStrokeColor="@color/box_stroke_selector"
             app:boxStrokeErrorColor="@color/error_red"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
@@ -76,7 +77,7 @@
             app:errorEnabled="true"
             app:errorTextColor="@color/error_red"
             app:expandedHintEnabled="false"
-            app:hintTextColor="@color/accent"
+            app:hintTextColor="@color/content_primary"
             app:layout_constraintBottom_toTopOf="@id/tilPassword"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -87,7 +88,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textEmailAddress"
-                android:textColor="#111111"
+                android:textColor="@color/content_primary"
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -99,13 +100,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:hint="Password"
-            android:textColorHint="#7A7A7A"
+            android:textColorHint="@color/text_hint"
             app:boxBackgroundMode="outline"
             app:boxCornerRadiusBottomEnd="16dp"
             app:boxCornerRadiusBottomStart="16dp"
             app:boxCornerRadiusTopEnd="16dp"
             app:boxCornerRadiusTopStart="16dp"
-            app:boxStrokeColor="@color/accent"
+            app:boxStrokeColor="@color/box_stroke_selector"
             app:boxStrokeErrorColor="@color/error_red"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
@@ -113,7 +114,7 @@
             app:errorEnabled="true"
             app:errorTextColor="@color/error_red"
             app:expandedHintEnabled="false"
-            app:hintTextColor="@color/accent"
+            app:hintTextColor="@color/content_primary"
             app:layout_constraintBottom_toTopOf="@id/btnSignIn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -124,7 +125,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
-                android:textColor="#111111"
+                android:textColor="@color/content_primary"
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -137,7 +138,7 @@
             android:background="@drawable/bg_btn_dark_pill"
             android:text="Sign In"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/send_icon"
             android:textSize="15sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@id/dividerContainer"
@@ -162,21 +163,21 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#E3E3E8" />
+                android:background="@color/stroke_pill" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="12dp"
                 android:text="Or Continue With"
-                android:textColor="#8E8E93"
+                android:textColor="@color/text_hint"
                 android:textSize="12sp" />
 
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#E3E3E8" />
+                android:background="@color/stroke_pill" />
         </LinearLayout>
 
         <!-- Google Button -->
@@ -193,7 +194,7 @@
             android:paddingHorizontal="20dp"
             android:text="Sign up with Google"
             android:textAllCaps="false"
-            android:textColor="#111111"
+            android:textColor="@color/content_primary"
             android:textSize="14sp"
             app:layout_constraintBottom_toTopOf="@id/progressBar"
             app:layout_constraintEnd_toEndOf="parent"

@@ -26,4 +26,53 @@
     <color name="teal_700">@color/yellow_dark</color>
 
     <color name="error_red">#E5484D</color>
+
+<!--    ///////-->
+    <color name="bg_primary">#FFFFFF</color>
+    <color name="bg_primary_transparent">#00FFFFFF</color>
+    <color name="content_primary">#FF000000</color>
+    <color name="text_prompt">#181818</color>
+    <color name="text_input">#111111</color>
+    <color name="text_hint">#8E8E93</color>
+    <color name="text_footer">#94424242</color>
+    <color name="send_icon">#FFFFFF</color>
+
+    <!-- Paste the hex values currently used inside these drawables -->
+    <color name="surface_pill">#FFFFFF</color>
+    <color name="surface_soft">#F5F5F5</color>
+    <color name="send_bg">#000000</color>
+
+    <!-- Fade gradients -->
+    <color name="fade_top_start">#FFFFFFFF</color>
+    <color name="fade_top_center">#EBFFFFFF</color>
+    <color name="fade_bottom_start">#F5FFFFFF</color>
+    <color name="fade_bottom_center">#A0FFFFFF</color>
+    <color name="fade_end">#00FFFFFF</color>
+
+    <color name="chat_pill">#F4F4F6</color>
+    <color name="stroke_pill">#E8E8EC</color>
+
+    <!-- Send button -->
+    <color name="btn_pill_start">#0D0D0F</color>
+    <color name="btn_pill_center">#1C1C1E</color>
+    <color name="btn_pill_end">#3A3A3C</color>
+    <color name="btn_pill_stroke">#525256</color>
+
+<!--    Settings-->
+    <color name="settings_text_primary">#0D0D0D</color>
+    <color name="settings_text_secondary">#6E6E80</color>
+    <color name="settings_text_tertiary">#8E8EA0</color>
+    <color name="settings_chevron">#C5C5D2</color>
+    <color name="settings_card">#FFFFFF</color>
+    <color name="settings_card_stroke">#E8E8ED</color>
+    <color name="settings_divider">#EEEEF2</color>
+    <color name="settings_avatar_bg">#ECECEF</color>
+    <color name="settings_avatar_stroke">#E5E5EA</color>
+    <color name="settings_logout">#EF4146</color>
+
+
+
+    <color name="welcome_subtitle">#9F9F9F</color>
+    <color name="btn_pill_text">#FFFFFF</color>
+    <color name="btn_outline_stroke">#111111</color>
 </resources>

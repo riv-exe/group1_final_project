@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/bg_primary">
 
     <!-- Top bar -->
     <FrameLayout
@@ -22,14 +22,15 @@
             android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:src="@drawable/ic_arrow_back" />
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/settings_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="Security and login"
-            android:textColor="#0D0D0D"
+            android:textColor="@color/settings_text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
     </FrameLayout>
@@ -59,7 +60,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginBottom="8dp"
                 android:text="SIGN IN"
-                android:textColor="#6E6E80"
+                android:textColor="@color/settings_text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -67,10 +68,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/settings_card"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E8E8ED"
+                app:strokeColor="@color/settings_card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -92,7 +93,7 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_mail"
-                            app:tint="#0D0D0D" />
+                            app:tint="@color/settings_text_primary" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -100,7 +101,7 @@
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:text="Email"
-                            android:textColor="#0D0D0D"
+                            android:textColor="@color/settings_text_primary"
                             android:textSize="16sp" />
 
                         <TextView
@@ -108,7 +109,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="you@example.com"
-                            android:textColor="#6E6E80"
+                            android:textColor="@color/settings_text_secondary"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -116,7 +117,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="52dp"
-                        android:background="#EEEEF2" />
+                        android:background="@color/settings_divider" />
 
                     <LinearLayout
                         android:id="@+id/rowPassword"
@@ -132,7 +133,7 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_lock"
-                            app:tint="#0D0D0D" />
+                            app:tint="@color/settings_text_primary" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -140,14 +141,14 @@
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:text="Password"
-                            android:textColor="#0D0D0D"
+                            android:textColor="@color/settings_text_primary"
                             android:textSize="16sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Change"
-                            android:textColor="#6E6E80"
+                            android:textColor="@color/settings_text_secondary"
                             android:textSize="15sp" />
 
                         <ImageView
@@ -155,14 +156,14 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="6dp"
                             android:src="@drawable/ic_chevron_right"
-                            app:tint="#C5C5D2" />
+                            app:tint="@color/settings_chevron" />
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="52dp"
-                        android:background="#EEEEF2" />
+                        android:background="@color/settings_divider" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -175,7 +176,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginBottom="8dp"
                 android:text="DEVICES"
-                android:textColor="#6E6E80"
+                android:textColor="@color/settings_text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -183,10 +184,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/settings_card"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E8E8ED"
+                app:strokeColor="@color/settings_card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -204,11 +205,11 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp">
 
-<!--                        <ImageView-->
-<!--                            android:layout_width="22dp"-->
-<!--                            android:layout_height="22dp"-->
-<!--                            android:src="@drawable/ic_devices"-->
-<!--                            app:tint="#0D0D0D" />-->
+                        <!--                        <ImageView-->
+                        <!--                            android:layout_width="22dp"-->
+                        <!--                            android:layout_height="22dp"-->
+                        <!--                            android:src="@drawable/ic_devices"-->
+                        <!--                            app:tint="@color/settings_text_primary" />-->
 
                         <TextView
                             android:layout_width="0dp"
@@ -216,14 +217,14 @@
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:text="Active sessions"
-                            android:textColor="#0D0D0D"
+                            android:textColor="@color/settings_text_primary"
                             android:textSize="16sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="1 device"
-                            android:textColor="#6E6E80"
+                            android:textColor="@color/settings_text_secondary"
                             android:textSize="15sp" />
 
                         <ImageView
@@ -231,14 +232,14 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="6dp"
                             android:src="@drawable/ic_chevron_right"
-                            app:tint="#C5C5D2" />
+                            app:tint="@color/settings_chevron" />
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="52dp"
-                        android:background="#EEEEF2" />
+                        android:background="@color/settings_divider" />
 
                     <LinearLayout
                         android:id="@+id/rowLogoutAll"
@@ -254,7 +255,7 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_logout"
-                            app:tint="#EF4146" />
+                            app:tint="@color/settings_logout" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -262,7 +263,7 @@
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:text="Log out of all devices"
-                            android:textColor="#EF4146"
+                            android:textColor="@color/settings_logout"
                             android:textSize="16sp" />
                     </LinearLayout>
 
@@ -275,7 +276,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginBottom="8dp"
                 android:text="DANGER ZONE"
-                android:textColor="#6E6E80"
+                android:textColor="@color/settings_text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -283,10 +284,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/settings_card"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E8E8ED"
+                app:strokeColor="@color/settings_card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -304,11 +305,11 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp">
 
-<!--                        <ImageView-->
-<!--                            android:layout_width="22dp"-->
-<!--                            android:layout_height="22dp"-->
-<!--                            android:src="@drawable/ic_delete"-->
-<!--                            app:tint="#EF4146" />-->
+                        <!--                        <ImageView-->
+                        <!--                            android:layout_width="22dp"-->
+                        <!--                            android:layout_height="22dp"-->
+                        <!--                            android:src="@drawable/ic_delete"-->
+                        <!--                            app:tint="@color/settings_logout" />-->
 
                         <TextView
                             android:layout_width="0dp"
@@ -316,7 +317,7 @@
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:text="Delete account"
-                            android:textColor="#EF4146"
+                            android:textColor="@color/settings_logout"
                             android:textSize="16sp" />
                     </LinearLayout>
 

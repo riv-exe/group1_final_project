@@ -15,6 +15,9 @@ import com.example.group1_final_project.viewmodels.AuthViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import com.example.group1_final_project.utils.ThemeManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -37,6 +40,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         loadUserData();
         setUpClickListener();
+        setUpAppearanceRow();
         observeAuthState();
     }
 
@@ -96,5 +100,39 @@ public class SettingsActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    ///
+
+    private static final String[] THEME_LABELS = {"System", "Light", "Dark"};
+    private static final String[] THEME_VALUES = {"system", "light", "dark"};
+
+    private int themeIndex(String theme) {
+        for (int i = 0; i < THEME_VALUES.length; i++) {
+            if (THEME_VALUES[i].equals(theme)) return i;
+        }
+        return 0;
+    }
+
+    private void setUpAppearanceRow() {
+        binding.tvAppearanceValue.setText(
+                THEME_LABELS[themeIndex(ThemeManager.getTheme(this))]);
+
+        binding.rowAppearance.setOnClickListener(v -> showAppearanceDialog());
+    }
+
+    private void showAppearanceDialog() {
+        int current = themeIndex(ThemeManager.getTheme(this));
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Appearance")
+                .setSingleChoiceItems(THEME_LABELS, current, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which != current) {
+                        ThemeManager.saveTheme(this, THEME_VALUES[which]);
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
