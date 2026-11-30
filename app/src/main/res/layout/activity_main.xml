@@ -367,7 +367,7 @@
             android:paddingTop="16dp"
             android:paddingHorizontal="28dp"
             android:paddingBottom="15dp"
-            android:text="Prompt-O can make mistake, please forgive it"
+            android:text="Prompt-O can make mistake, please forgive it (┬┬﹏┬┬)"
             android:textSize="10sp"
             android:textColor="#94424242"
              />
