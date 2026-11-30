@@ -25,7 +25,7 @@
             android:padding="10dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
-            android:tint="@color/black"/>
+            app:tint="@color/black"/>
 
         <!-- Hero Identity Card -->
         <com.google.android.material.card.MaterialCardView

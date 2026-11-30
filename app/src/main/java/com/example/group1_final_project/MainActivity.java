@@ -165,20 +165,15 @@ public class MainActivity extends AppCompatActivity {
                 new LinearLayoutManager(this)
         );
 
-
-
-
-
-
-
-
-
         binding.rvConversations.setAdapter(conversationAdapter);
 
         viewModel.getConversations().observe(this, conversationAdapter::setConversations);
         viewModel.loadConversations();
 
-
+        binding.btnSettings.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            startActivity(intent);
+        });
     }
 
     private boolean hasDraftText() {
