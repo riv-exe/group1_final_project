@@ -120,7 +120,7 @@
             android:layout_width="140dp"
             android:layout_height="140dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/pixel_chatbot_light"
+            android:src="@drawable/pixel_chatbot"
             app:layout_constraintBottom_toTopOf="@id/tvEmptyPrompt"
             app:layout_constraintStart_toStartOf="@id/tvEmptyPrompt"
             app:layout_constraintEnd_toEndOf="@id/tvEmptyPrompt"

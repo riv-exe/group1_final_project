@@ -173,7 +173,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <LinearLayout
-                        android:id="@+id/rowPersonalization"
+                        android:id="@+id/rowCustomizePromptO"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
                         android:background="?attr/selectableItemBackground"
@@ -191,7 +191,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="14dp"
                             android:layout_weight="1"
-                            android:text="Personalization"
+                            android:text="Customize Prompt-O"
                             android:textColor="@color/settings_text_primary"
                             android:textSize="16sp" />
                         <ImageView
@@ -290,35 +290,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <LinearLayout
-                        android:id="@+id/rowData"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp">
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:src="@drawable/ic_database"
-                            app:tint="@color/settings_text_primary" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:text="Data controls"
-                            android:textColor="@color/settings_text_primary"
-                            android:textSize="16sp" />
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_marginStart="6dp"
-                            android:src="@drawable/ic_chevron_right"
-                            app:tint="@color/settings_chevron" />
-                    </LinearLayout><View
+
+                    <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"

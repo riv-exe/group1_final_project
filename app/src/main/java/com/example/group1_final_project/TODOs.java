@@ -9,7 +9,7 @@ public class TODOs extends AppCompatActivity {
 //    1. Finalize Chat UI /
 //    2. Finalize the Drawer/Sideabar UI /
 //    3. Create Profile Page
-//    4. Implement Dark & Light Mode
+//    4. Implement Dark & Light Mode /
 //    5. Clean and organize the project resource (Remove unused dependencies, vector/image assets, etc)
 
 //    Authentication: /
