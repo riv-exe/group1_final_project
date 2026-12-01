@@ -12,7 +12,7 @@ public class UserData implements Parcelable {
     private String userId = "";
     private String name = "";
     private String email = "";
-    private String profileUrl = "Peek A BOO!";
+    private String profileUrl = "";
     private long createdAt = System.currentTimeMillis();
     private long lastLogin = System.currentTimeMillis();
 

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -64,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
         binding.rvChat.setLayoutManager(layoutManager);
         binding.rvChat.setAdapter(adapter);
         binding.rvChat.setItemAnimator(null);
+
+        getCustomInstruction();
 
         binding.rvChat.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -377,6 +380,21 @@ public class MainActivity extends AppCompatActivity {
                 binding.profile.setImageResource(R.drawable.default_profile);
             }
         });
+    }
+
+    private void getCustomInstruction() {
+        authViewModel
+                .getCustomInstruction(auth.getCurrentUser().getUid(), new AuthViewModel.GetCustomInstructionCallback() {
+                    @Override
+                    public void onSuccess(String data) {
+                        viewModel.setCustomInstruction(data.toString());
+                    }
+
+                    @Override
+                    public void onFailure(Exception e) {
+                        Log.e("CUSTOM_AI", "Failed to retrieve custom instruction", e);
+                    }
+                });
     }
 
 

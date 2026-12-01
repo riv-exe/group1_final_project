@@ -276,6 +276,56 @@ public class AuthViewModel extends ViewModel {
                 .addOnFailureListener(e -> callback.onResult(null));
     }
 
+    public interface GetCustomInstructionCallback {
+        void onSuccess(String data);
+        void onFailure(Exception e);
+    }
+
+    public void getCustomInstruction(@NonNull String userId, GetCustomInstructionCallback callback) {
+
+        DatabaseReference instructionRef = database
+                .child("users")
+                .child(userId)
+                .child("customInstruction");
+
+        instructionRef.get()
+                .addOnSuccessListener(snapshot -> {
+                    String customInstruction = snapshot.getValue(String.class);
+
+                    if (customInstruction == null) {
+                        customInstruction = "";
+                        instructionRef.setValue(customInstruction);
+                    }
+
+                    callback.onSuccess(customInstruction);
+                })
+                .addOnFailureListener(e -> {
+                    callback.onFailure(e);
+                });
+    }
+
+    public interface SaveInstructionCallback {
+        void onSuccess();
+        void onFailure(Exception e);
+    }
+
+    public void setCustomInstruction(
+            @NonNull String userId,
+            @NonNull String instruction,
+            SaveInstructionCallback callback
+    ) {
+        DatabaseReference instructionRef = database
+                .child("users")
+                .child(userId)
+                .child("customInstruction");
+
+        instructionRef.setValue(instruction)
+                .addOnSuccessListener(unused -> {
+                    callback.onSuccess();
+                })
+                .addOnFailureListener(callback::onFailure);
+    }
+
     // ============ SIGN OUT METHOD ============
 
     public void signOut() {

@@ -225,7 +225,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Prompt-O memory about you so far."
+                            android:text="Prompt-O's memory about you so far."
                             android:textColor="@color/settings_text_secondary"
                             android:textSize="14sp" />
 
@@ -233,7 +233,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
-                            android:text="Memory"
+                            android:text="This is where Prompt-O's collected understanding of you will be displayed."
                             android:textColor="@color/settings_text_secondary"
                             android:textSize="14sp" />
                     </LinearLayout>
