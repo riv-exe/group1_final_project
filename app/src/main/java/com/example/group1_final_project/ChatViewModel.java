@@ -489,7 +489,7 @@ public class ChatViewModel extends ViewModel {
         username = cUsername;
         email = cEmail;
         bio = cBio;
-        birthday = formatBirthday(cBirthday);
+        birthday = cBirthday <= 0 ? "" : formatBirthday(cBirthday);
         gender = cGender;
         location = cLocation;
         userInfo =
