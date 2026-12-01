@@ -28,7 +28,7 @@ public class GetStartedActivity extends AppCompatActivity {
 
         Glide.with(this)
                 .asGif()
-                .load(R.drawable.animated_logo)
+                .load(R.drawable.animated_logo_transparent)
                 .into(binding.ivLogo);
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
