@@ -34,7 +34,7 @@ public class CustomizePromptOActivity extends AppCompatActivity {
 
     private void setUpClickListener() {
         binding.btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
+            Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
             finish();
         });

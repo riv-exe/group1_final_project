@@ -132,27 +132,45 @@
                             android:textSize="14sp" />
 
                         <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/prompt"
+                            android:id="@+id/tilPersonality"
                             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:minHeight="100dp"
-                            android:hint="Share any traits you'd like Prompt-O to be."
+                            android:layout_marginTop="10dp"
+                            android:hint="eg. mean, funny, sarcastic, etc."
                             app:boxCornerRadiusBottomEnd="12dp"
                             app:boxCornerRadiusBottomStart="12dp"
                             app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp">
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:hintTextColor="@color/content_primary"
+                            app:counterEnabled="true"
+                            app:counterMaxLength="100">
 
                             <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/traits"
+                                android:id="@+id/etPersonality"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:maxLines="1" />
+                                android:layout_height="wrap_content"
+                                android:gravity="top|start"
+                                android:maxLength="100"
+                                android:importantForAutofill="no"
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:minHeight="100dp"
+                                android:textColor="@color/settings_text_primary"
+                                android:textSize="14sp" />
                         </com.google.android.material.textfield.TextInputLayout>
 
-
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnSavePersonality"
+                            android:layout_width="100dp"
+                            android:layout_height="54dp"
+                            android:layout_marginTop="16dp"
+                            android:layout_gravity="right"
+                            android:background="@drawable/bg_btn_dark_pill"
+                            android:text="Save"
+                            android:textColor="@color/send_icon"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
-
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -208,6 +226,14 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Prompt-O memory about you so far."
+                            android:textColor="@color/settings_text_secondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="Memory"
                             android:textColor="@color/settings_text_secondary"
                             android:textSize="14sp" />
                     </LinearLayout>
