@@ -21,6 +21,15 @@ import com.example.group1_final_project.viewmodels.AuthViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+
+
+import android.content.ActivityNotFoundException;
+import android.speech.RecognizerIntent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import java.util.ArrayList;
+import java.util.Locale;
+
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
@@ -132,6 +141,31 @@ public class MainActivity extends AppCompatActivity {
         binding.profile.setOnClickListener(v -> {
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
+        });
+
+
+
+        binding.btnMic.setOnClickListener(view -> {
+            if (isLoading || !binding.etMessage.isEnabled()) {
+                return;
+            }
+            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            intent.putExtra(
+                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+            );
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+            intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak your message...");
+
+            try {
+                speechLauncher.launch(intent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(
+                        this,
+                        "Speech recognition is not supported on this device",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
         });
 
         binding.btnNewConversationOnHome.setOnClickListener(v -> {
@@ -345,6 +379,30 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+
+    private final ActivityResultLauncher<Intent> speechLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                            ArrayList<String> matches = result.getData()
+                                    .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                            if (matches != null && !matches.isEmpty()) {
+                                String spoken = matches.get(0).trim();
+                                if (!spoken.isEmpty()) {
+                                    String current = binding.etMessage.getText() != null
+                                            ? binding.etMessage.getText().toString().trim()
+                                            : "";
+                                    String updated = current.isEmpty()
+                                            ? spoken
+                                            : current + " " + spoken;
+                                    binding.etMessage.setText(updated);
+                                    binding.etMessage.setSelection(updated.length());
+                                }
+                            }
+                        }
+                    }
+            );
 
     @Override
     protected void onResume() {
