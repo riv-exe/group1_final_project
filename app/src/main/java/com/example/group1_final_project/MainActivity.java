@@ -66,8 +66,6 @@ public class MainActivity extends AppCompatActivity {
         binding.rvChat.setAdapter(adapter);
         binding.rvChat.setItemAnimator(null);
 
-        getCustomInstruction();
-
         binding.rvChat.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
@@ -425,7 +423,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        Log.e("CUSTOM_AI", "Failed to retrieve custom instruction");
         loadUserData();
+        getCustomInstruction();
     }
 
 
