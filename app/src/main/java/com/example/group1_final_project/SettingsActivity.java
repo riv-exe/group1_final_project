@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
+import com.example.group1_final_project.databinding.ActivityCustomizePromptOBinding;
 import com.example.group1_final_project.databinding.ActivitySettingsBinding;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
@@ -59,7 +60,10 @@ public class SettingsActivity extends AppCompatActivity {
             authViewModel.signOut();
         });
 
-
+        binding.rowCustomizePromptO.setOnClickListener(v -> {
+            Intent intent = new Intent(this, CustomizePromptOActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void loadUserData() {
