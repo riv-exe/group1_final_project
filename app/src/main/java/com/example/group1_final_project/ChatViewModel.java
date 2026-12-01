@@ -82,9 +82,18 @@ public class ChatViewModel extends ViewModel {
     private final String userId =
             FirebaseAuth.getInstance().getCurrentUser().getUid();
 
+    //user data
     private volatile String customInstruction = "";
-
+    private volatile String name;
+    private volatile String username;
+    private volatile String email;
+    private volatile String bio;
+    private volatile String birthday;
+    private volatile String gender;
+    private volatile String location;
     private String conversationId;
+
+    private String userInfo;
 
     private final MutableLiveData<List<Conversation>> conversations =
             new MutableLiveData<>(new ArrayList<>());
@@ -235,7 +244,8 @@ public class ChatViewModel extends ViewModel {
 
             JsonObject system = new JsonObject();
             system.addProperty("role", "user");
-            system.addProperty("content", memory + "\n\n" + customPersonality);
+            system.addProperty("content", userInfo + "\n\n" + memory + "\n\n" + customPersonality);
+            Log.d("DEBUG", requestHistory.toString());
 
             requestHistory.add(system);
 
@@ -466,7 +476,40 @@ public class ChatViewModel extends ViewModel {
         }
     }
 
-    public void setCustomInstruction(String instruction) {
+    public void setUserData(
+            String cName,
+            String cUsername,
+            String cEmail,
+            String cBio,
+            long cBirthday,
+            String cGender,
+            String cLocation,
+            String instruction) {
+        name = cName;
+        username = cUsername;
+        email = cEmail;
+        bio = cBio;
+        birthday = formatBirthday(cBirthday);
+        gender = cGender;
+        location = cLocation;
+        userInfo =
+                "----- User Info -----\n" +
+                        "display name: " + name + "\n" +
+                        "username (id): " + username + "\n" +
+                        "email: " + email + "\n" +
+                        "bio: " + bio + "\n" +
+                        "birthday: " + birthday + "\n" +
+                        "gender: " + gender + "\n" +
+                        "location: " + location + "\n" +
+                        "---------------------";
+
         customInstruction = instruction == null ? "" : instruction;
+    }
+
+    private String formatBirthday(long millis) {
+        java.text.SimpleDateFormat format =
+                new java.text.SimpleDateFormat("MMM d, yyyy", java.util.Locale.getDefault());
+        format.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        return format.format(new java.util.Date(millis));
     }
 }

@@ -208,43 +208,15 @@
                             android:layout_marginStart="6dp"
                             android:src="@drawable/ic_chevron_right"
                             app:tint="@color/settings_chevron" />
-                    </LinearLayout><View
+                    </LinearLayout>
+
+                    <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"
-                    android:background="@color/settings_divider" /><LinearLayout
-                    android:id="@+id/rowNotifications"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_bell"
-                        app:tint="@color/settings_text_primary" />
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:text="Notifications"
-                        android:textColor="@color/settings_text_primary"
-                        android:textSize="16sp" />
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:layout_marginStart="6dp"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/settings_chevron" />
-                </LinearLayout><View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="52dp"
-                    android:background="@color/settings_divider" /><LinearLayout
+                    android:background="@color/settings_divider" />
+
+                    <LinearLayout
                     android:id="@+id/rowAppearance"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"

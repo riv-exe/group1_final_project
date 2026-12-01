@@ -42,13 +42,10 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        // Back button
         binding.btnBack.setOnClickListener(v -> finish());
 
-        // Sign Up button
         binding.btnSignUp.setOnClickListener(v -> performSignUp());
 
-        // Go back to Login screen
         binding.tvLogin.setOnClickListener(v -> finish());
     }
 
@@ -62,14 +59,12 @@ public class SignUpActivity extends AppCompatActivity {
         String confirmPassword = binding.etConfirmPassword.getText() != null
                 ? binding.etConfirmPassword.getText().toString() : "";
 
-        // Clear previous errors
         binding.tilName.setError(null);
         binding.tilEmail.setError(null);
         binding.tilPassword.setError(null);
         binding.tilConfirmPassword.setError(null);
         binding.tvError.setVisibility(View.GONE);
 
-        // Validate all fields so every invalid box turns #E5484D at once
         boolean isValid = true;
 
         ValidationResult nameResult = Validation.validateName(name);
@@ -100,11 +95,9 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
-        // Call your AuthViewModel sign-up method (adjust method name/params if needed)
         authViewModel.signUp(email, password, name);
     }
 
-    // Automatically removes the red border when the user starts typing again
     private void setupClearErrorOnType() {
         clearErrorWhenTyping(binding.etName, binding.tilName);
         clearErrorWhenTyping(binding.etEmail, binding.tilEmail);

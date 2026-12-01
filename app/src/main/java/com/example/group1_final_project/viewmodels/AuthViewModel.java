@@ -234,6 +234,8 @@ public class AuthViewModel extends ViewModel {
         try {
             long now = System.currentTimeMillis();
 
+            String username = generateUsername(name, user.getUid());
+
             String email = user.getEmail() != null
                     ? user.getEmail() : "";
 
@@ -245,6 +247,7 @@ public class AuthViewModel extends ViewModel {
                     name,
                     email,
                     profileUrl,
+                    username,
                     now,
                     now
             );
@@ -274,6 +277,25 @@ public class AuthViewModel extends ViewModel {
                     callback.onResult(data);
                 })
                 .addOnFailureListener(e -> callback.onResult(null));
+    }
+
+    private String generateUsername(String name, String uid) {
+        String base = name == null ? "" : name;
+
+        base = java.text.Normalizer.normalize(base, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+
+        base = base.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
+
+        if (base.isEmpty()) base = "user";
+
+        if (base.length() > 14) base = base.substring(0, 14);
+
+        String suffix = uid.length() >= 4
+                ? uid.substring(0, 4).toLowerCase(java.util.Locale.ROOT)
+                : uid.toLowerCase(java.util.Locale.ROOT);
+
+        return base + suffix;
     }
 
     public interface GetCustomInstructionCallback {

@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.group1_final_project.databinding.ActivityMainBinding;
+import com.example.group1_final_project.models.UserData;
 import com.example.group1_final_project.utils.ThemeManager;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 import com.google.firebase.auth.FirebaseAuth;
@@ -140,7 +142,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         binding.profile.setOnClickListener(v -> {
-            Intent intent = new Intent(this, HomeActivity.class);
+            Intent intent = new Intent(this, ProfileActivity.class);
             startActivity(intent);
         });
 
@@ -385,7 +387,20 @@ public class MainActivity extends AppCompatActivity {
                 .getCustomInstruction(auth.getCurrentUser().getUid(), new AuthViewModel.GetCustomInstructionCallback() {
                     @Override
                     public void onSuccess(String data) {
-                        viewModel.setCustomInstruction(data.toString());
+                        authViewModel.getUserData(auth.getCurrentUser().getUid(), new AuthViewModel.UserDataCallback() {
+                            @Override
+                            public void onResult(@Nullable UserData userData) {
+                                viewModel.setUserData(
+                                        userData.getName(),
+                                        userData.getUsername(),
+                                        userData.getEmail(),
+                                        userData.getBio(),
+                                        userData.getBirthday(),
+                                        userData.getGender(),
+                                        userData.getLocation(),
+                                        data);
+                            }
+                        });
                     }
 
                     @Override
