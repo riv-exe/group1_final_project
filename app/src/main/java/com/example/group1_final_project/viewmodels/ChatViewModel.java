@@ -1,4 +1,4 @@
-package com.example.group1_final_project;
+package com.example.group1_final_project.viewmodels;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -8,6 +8,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.group1_final_project.Conversation;
+import com.example.group1_final_project.Message;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
@@ -44,12 +46,6 @@ public class ChatViewModel extends ViewModel {
             "openai/gpt-oss-20b",
             "openai/gpt-oss-120b",
             "openai/gpt-oss-safeguard-20b",
-            "whisper-large-v3",
-            "whisper-large-v3-turbo",
-            "meta-llama/llama-prompt-guard-2-22m",
-            "meta-llama/llama-prompt-guard-2-86m",
-            "canopylabs/orpheus-arabic-saudi",
-            "canopylabs/orpheus-v1-english",
             "qwen/qwen3.8-27b"
     };
 
@@ -221,7 +217,7 @@ public class ChatViewModel extends ViewModel {
             JsonObject json = new JsonObject();
             json.addProperty("model", model);
 
-            String memory = "You are a helpful, intelligent AI robot. Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app), Ary and Denise (UI), and Jan (pixel character and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
+            String memory = "You are a helpful, intelligent AI robot. Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app and UI implementation), Ary and Denise (UI mockups and design), and Jan (pixel character artist and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
 
             String customPersonality =
                     "Fully adopt the USER-DEFINED PERSONALITY as your default identity, "
@@ -237,7 +233,7 @@ public class ChatViewModel extends ViewModel {
             JsonArray requestHistory = new JsonArray();
 
             JsonObject system = new JsonObject();
-            system.addProperty("role", "user");
+            system.addProperty("role", "system");
             system.addProperty("content", userInfo + "\n\n" + memory + "\n\n" + customPersonality);
             Log.d("DEBUG", requestHistory.toString());
 

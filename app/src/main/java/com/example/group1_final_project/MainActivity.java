@@ -21,6 +21,7 @@ import com.example.group1_final_project.databinding.ActivityMainBinding;
 import com.example.group1_final_project.models.UserData;
 import com.example.group1_final_project.utils.ThemeManager;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
+import com.example.group1_final_project.viewmodels.ChatViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
