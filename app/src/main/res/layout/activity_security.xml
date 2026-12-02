@@ -170,105 +170,105 @@
 
 
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginBottom="8dp"
-                android:text="DEVICES"
-                android:textColor="@color/settings_text_secondary"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="12dp"-->
+<!--                android:layout_marginBottom="8dp"-->
+<!--                android:text="DEVICES"-->
+<!--                android:textColor="@color/settings_text_secondary"-->
+<!--                android:textSize="13sp"-->
+<!--                android:textStyle="bold" />-->
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                app:cardBackgroundColor="@color/settings_card"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/settings_card_stroke"
-                app:strokeWidth="1dp">
+<!--            <com.google.android.material.card.MaterialCardView-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginBottom="20dp"-->
+<!--                app:cardBackgroundColor="@color/settings_card"-->
+<!--                app:cardCornerRadius="18dp"-->
+<!--                app:cardElevation="0dp"-->
+<!--                app:strokeColor="@color/settings_card_stroke"-->
+<!--                app:strokeWidth="1dp">-->
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:orientation="vertical">-->
 
-                    <LinearLayout
-                        android:id="@+id/rowSessions"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp">
-
-
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/rowSessions"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="56dp"-->
+<!--                        android:background="?attr/selectableItemBackground"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal"-->
+<!--                        android:paddingStart="16dp"-->
+<!--                        android:paddingEnd="16dp">-->
 
 
 
 
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:text="Active sessions"
-                            android:textColor="@color/settings_text_primary"
-                            android:textSize="16sp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="1 device"
-                            android:textColor="@color/settings_text_secondary"
-                            android:textSize="15sp" />
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_marginStart="6dp"
-                            android:src="@drawable/ic_chevron_right"
-                            app:tint="@color/settings_chevron" />
-                    </LinearLayout>
+<!--                        <TextView-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginStart="14dp"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="Active sessions"-->
+<!--                            android:textColor="@color/settings_text_primary"-->
+<!--                            android:textSize="16sp" />-->
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginStart="52dp"
-                        android:background="@color/settings_divider" />
+<!--                        <TextView-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:text="1 device"-->
+<!--                            android:textColor="@color/settings_text_secondary"-->
+<!--                            android:textSize="15sp" />-->
 
-                    <LinearLayout
-                        android:id="@+id/rowLogoutAll"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp">
+<!--                        <ImageView-->
+<!--                            android:layout_width="18dp"-->
+<!--                            android:layout_height="18dp"-->
+<!--                            android:layout_marginStart="6dp"-->
+<!--                            android:src="@drawable/ic_chevron_right"-->
+<!--                            app:tint="@color/settings_chevron" />-->
+<!--                    </LinearLayout>-->
 
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:src="@drawable/ic_logout"
-                            app:tint="@color/settings_logout" />
+<!--                    <View-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="1dp"-->
+<!--                        android:layout_marginStart="52dp"-->
+<!--                        android:background="@color/settings_divider" />-->
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:text="Log out of all devices"
-                            android:textColor="@color/settings_logout"
-                            android:textSize="16sp" />
-                    </LinearLayout>
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/rowLogoutAll"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="56dp"-->
+<!--                        android:background="?attr/selectableItemBackground"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal"-->
+<!--                        android:paddingStart="16dp"-->
+<!--                        android:paddingEnd="16dp">-->
 
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+<!--                        <ImageView-->
+<!--                            android:layout_width="22dp"-->
+<!--                            android:layout_height="22dp"-->
+<!--                            android:src="@drawable/ic_logout"-->
+<!--                            app:tint="@color/settings_logout" />-->
+
+<!--                        <TextView-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginStart="14dp"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="Log out of all devices"-->
+<!--                            android:textColor="@color/settings_logout"-->
+<!--                            android:textSize="16sp" />-->
+<!--                    </LinearLayout>-->
+
+<!--                </LinearLayout>-->
+<!--            </com.google.android.material.card.MaterialCardView>-->
 
             <TextView
                 android:layout_width="wrap_content"

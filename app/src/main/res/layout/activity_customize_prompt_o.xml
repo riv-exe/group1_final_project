@@ -177,66 +177,66 @@
                         android:layout_marginStart="52dp"
                         android:background="@color/settings_divider" />
 
-                    <LinearLayout
-                        android:id="@+id/rowMemory"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/rowMemory"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="56dp"-->
+<!--                        android:background="?attr/selectableItemBackground"-->
+<!--                        android:gravity="center_vertical"-->
+<!--                        android:orientation="horizontal"-->
+<!--                        android:paddingStart="16dp"-->
+<!--                        android:paddingEnd="16dp">-->
 
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:src="@drawable/ic_memory"
-                            app:tint="@color/settings_text_primary" />
+<!--                        <ImageView-->
+<!--                            android:layout_width="22dp"-->
+<!--                            android:layout_height="22dp"-->
+<!--                            android:src="@drawable/ic_memory"-->
+<!--                            app:tint="@color/settings_text_primary" />-->
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:text="Memory"
-                            android:textColor="@color/settings_text_primary"
-                            android:textSize="16sp" />
+<!--                        <TextView-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginStart="14dp"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="Memory"-->
+<!--                            android:textColor="@color/settings_text_primary"-->
+<!--                            android:textSize="16sp" />-->
 
-                        <ImageView
-                            android:id="@+id/chevronMemory"
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_marginStart="6dp"
-                            android:src="@drawable/ic_chevron_right"
-                            app:tint="@color/settings_chevron" />
-                    </LinearLayout>
+<!--                        <ImageView-->
+<!--                            android:id="@+id/chevronMemory"-->
+<!--                            android:layout_width="18dp"-->
+<!--                            android:layout_height="18dp"-->
+<!--                            android:layout_marginStart="6dp"-->
+<!--                            android:src="@drawable/ic_chevron_right"-->
+<!--                            app:tint="@color/settings_chevron" />-->
+<!--                    </LinearLayout>-->
 
-                    <LinearLayout
-                        android:id="@+id/contentMemory"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingStart="52dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="16dp"
-                        android:paddingBottom="12dp"
-                        android:visibility="visible">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/contentMemory"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:orientation="vertical"-->
+<!--                        android:paddingStart="52dp"-->
+<!--                        android:paddingTop="4dp"-->
+<!--                        android:paddingEnd="16dp"-->
+<!--                        android:paddingBottom="12dp"-->
+<!--                        android:visibility="visible">-->
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Prompt-O's memory about you so far."
-                            android:textColor="@color/settings_text_secondary"
-                            android:textSize="14sp" />
+<!--                        <TextView-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:text="Prompt-O's memory about you so far."-->
+<!--                            android:textColor="@color/settings_text_secondary"-->
+<!--                            android:textSize="14sp" />-->
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="This is where Prompt-O's collected understanding of you will be displayed."
-                            android:textColor="@color/settings_text_secondary"
-                            android:textSize="14sp" />
-                    </LinearLayout>
+<!--                        <TextView-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginTop="20dp"-->
+<!--                            android:text="This is where Prompt-O's collected understanding of you will be displayed."-->
+<!--                            android:textColor="@color/settings_text_secondary"-->
+<!--                            android:textSize="14sp" />-->
+<!--                    </LinearLayout>-->
 
                     <View
                         android:layout_width="match_parent"
