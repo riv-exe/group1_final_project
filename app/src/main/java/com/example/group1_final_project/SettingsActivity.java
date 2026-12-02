@@ -64,6 +64,11 @@ public class SettingsActivity extends AppCompatActivity {
             Intent intent = new Intent(this, CustomizePromptOActivity.class);
             startActivity(intent);
         });
+
+        binding.rowAbout.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AboutActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void loadUserData() {

@@ -40,6 +40,7 @@
     <color name="settings_avatar_bg">#2A2A2E</color>
     <color name="settings_avatar_stroke">#3A3A40</color>
     <color name="settings_logout">#FF6B6F</color>
+    <color name="settings_text_body">#D1D1D6</color>
 
     <color name="welcome_subtitle">#8E8E93</color>
     <color name="btn_pill_text">#121212</color>

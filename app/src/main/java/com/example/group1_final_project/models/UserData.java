@@ -18,7 +18,7 @@ public class UserData implements Parcelable {
     private String bio = "";
     private String gender = "";
     private String location = "";
-    private long birthday = -1; // -1 = not set
+    private long birthday = -1;
     private long createdAt = System.currentTimeMillis();
     private long lastLogin = System.currentTimeMillis();
 

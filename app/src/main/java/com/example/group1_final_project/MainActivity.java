@@ -1,6 +1,7 @@
 package com.example.group1_final_project;
 
 import android.content.Intent;
+import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -141,6 +142,9 @@ public class MainActivity extends AppCompatActivity {
         loadUserData();
         updateProfile();
 
+        binding.tvEmptylogo.setImageResource(R.drawable.frame_loop);
+        AnimationDrawable anim = (AnimationDrawable) binding.tvEmptylogo.getDrawable();
+        anim.start();
 
         binding.profile.setOnClickListener(v -> {
             Intent intent = new Intent(this, ProfileActivity.class);

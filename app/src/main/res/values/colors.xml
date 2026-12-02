@@ -69,7 +69,7 @@
     <color name="settings_avatar_bg">#ECECEF</color>
     <color name="settings_avatar_stroke">#E5E5EA</color>
     <color name="settings_logout">#EF4146</color>
-
+    <color name="settings_text_body">#3C3C43</color>
 
 
     <color name="welcome_subtitle">#9F9F9F</color>

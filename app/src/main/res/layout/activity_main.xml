@@ -117,10 +117,10 @@
 
         <ImageView
             android:id="@+id/tvEmptylogo"
-            android:layout_width="140dp"
-            android:layout_height="140dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/pixel_chatbot"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/pixel_icon_1"
+            android:layout_marginBottom="10dp"
             app:layout_constraintBottom_toTopOf="@id/tvEmptyPrompt"
             app:layout_constraintStart_toStartOf="@id/tvEmptyPrompt"
             app:layout_constraintEnd_toEndOf="@id/tvEmptyPrompt"

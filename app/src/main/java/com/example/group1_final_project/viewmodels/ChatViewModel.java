@@ -217,7 +217,7 @@ public class ChatViewModel extends ViewModel {
             JsonObject json = new JsonObject();
             json.addProperty("model", model);
 
-            String memory = "You are a helpful, intelligent AI robot. Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app and UI implementation), Ary and Denise (UI mockups and design), and Jan (pixel character artist and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
+            String memory = "You are a helpful, intelligent AI robot. Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app and UI implementation), Ary and Denise (UI mockups and design), and Jan (also UI and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
 
             String customPersonality =
                     "Fully adopt the USER-DEFINED PERSONALITY as your default identity, "
