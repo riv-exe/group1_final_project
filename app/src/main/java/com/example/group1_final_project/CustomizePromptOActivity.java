@@ -89,11 +89,11 @@ public class CustomizePromptOActivity extends AppCompatActivity {
                 binding.chevronCustomize
         );
 
-        setupExpandable(
-                binding.rowMemory,
-                binding.contentMemory,
-                binding.chevronMemory
-        );
+//        setupExpandable(
+//                binding.rowMemory,
+//                binding.contentMemory,
+//                binding.chevronMemory
+//        );
     }
 
     private void setupExpandable(View header, View content, View chevron) {
