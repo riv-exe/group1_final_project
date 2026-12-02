@@ -13,7 +13,7 @@
     <color name="surface_soft">#2A2A2E</color>
     <color name="send_bg">#ECECEC</color>
 
-    <!-- Fade gradients -->
+
     <color name="fade_top_start">#FF121212</color>
     <color name="fade_top_center">#EB121212</color>
     <color name="fade_bottom_start">#F5121212</color>
@@ -23,13 +23,13 @@
     <color name="chat_pill">#2A2A2E</color>
     <color name="stroke_pill">#3A3A40</color>
 
-    <!-- Send button -->
+
     <color name="btn_pill_start">#D2D2D8</color>
     <color name="btn_pill_center">#B8B8C0</color>
     <color name="btn_pill_end">#9C9CA6</color>
     <color name="btn_pill_stroke">#80808A</color>
 
-    <!--    Settings-->
+
     <color name="settings_text_primary">#ECECEC</color>
     <color name="settings_text_secondary">#A1A1AE</color>
     <color name="settings_text_tertiary">#7C7C89</color>

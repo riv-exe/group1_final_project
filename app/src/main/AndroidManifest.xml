@@ -20,7 +20,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Group1_final_project"
         tools:targetApi="31">
-        <!-- LoginActivity is the LAUNCHER (main entry point) -->
+
         <activity
             android:name=".GetStartedActivity"
             android:exported="true">

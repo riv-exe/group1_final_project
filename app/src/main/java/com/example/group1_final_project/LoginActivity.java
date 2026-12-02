@@ -30,8 +30,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
-
-    // Google Sign Up Launcher (for new account creation)
     private final ActivityResultLauncher<Intent> googleSignUpLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
@@ -82,8 +80,6 @@ public class LoginActivity extends AppCompatActivity {
                 ? binding.etEmail.getText().toString().trim() : "";
         String password = binding.etPassword.getText() != null
                 ? binding.etPassword.getText().toString() : "";
-
-        // Clear previous errors before validating again
         binding.tilEmail.setError(null);
         binding.tilPassword.setError(null);
 
@@ -131,20 +127,15 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        // Back button
-        binding.btnBack.setOnClickListener(v -> finish());
-
-        // Email/Password Sign In
+        binding.btnBack.setOnClickListener(v -> {
+            startActivity(new Intent(this, GetStartedActivity.class));
+        });
         binding.btnSignIn.setOnClickListener(v -> performSignIn());
-
-        // Google Sign Up Button
         binding.btnGoogleSignUp.setOnClickListener(v -> {
             authViewModel.getGoogleSignUpIntent(intent ->
                     googleSignUpLauncher.launch(intent)
             );
         });
-
-        // Navigate to Sign Up screen (for email sign up)
         binding.tvSignUp.setOnClickListener(v ->
                 startActivity(new Intent(this, SignUpActivity.class)));
     }

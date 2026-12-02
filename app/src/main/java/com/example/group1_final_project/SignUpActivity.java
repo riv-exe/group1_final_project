@@ -17,6 +17,8 @@ import com.example.group1_final_project.utils.Validation;
 import com.example.group1_final_project.utils.ValidationResult;
 import com.example.group1_final_project.viewmodels.AuthState;
 import com.example.group1_final_project.viewmodels.AuthViewModel;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -42,11 +44,15 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        binding.btnBack.setOnClickListener(v -> finish());
+        binding.btnBack.setOnClickListener(v -> {
+            startActivity(new Intent(this, GetStartedActivity.class));
+        });
 
         binding.btnSignUp.setOnClickListener(v -> performSignUp());
 
-        binding.tvLogin.setOnClickListener(v -> finish());
+        binding.tvLogin.setOnClickListener(v -> {
+            startActivity(new Intent(this, LoginActivity.class));
+        });
     }
 
     private void performSignUp() {

@@ -106,8 +106,6 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
-    ///
-
     private static final String[] THEME_LABELS = {"System", "Light", "Dark"};
     private static final String[] THEME_VALUES = {"system", "light", "dark"};
 

@@ -8,7 +8,7 @@
     android:orientation="vertical"
     android:padding="20dp">
 
-    <!-- Top bar -->
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
@@ -63,7 +63,7 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Display name -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilDisplayName"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -85,7 +85,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Username -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilUsername"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -110,7 +110,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Email (locked) -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilEmail"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -133,7 +133,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Bio -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilBio"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -157,7 +157,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Birthday -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilBirthday"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -178,7 +178,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Gender -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilGender"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -196,7 +196,7 @@
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Location -->
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilLocation"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -231,7 +231,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Save button (pinned) -->
+
     <LinearLayout
         android:id="@+id/btnSave"
         android:layout_width="match_parent"

@@ -24,7 +24,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- CHAIN HEAD: packed style centers the whole chain vertically -->
+
         <TextView
             android:id="@+id/tvWelcomeTitle"
             android:layout_width="0dp"
@@ -55,7 +55,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcomeTitle" />
 
-        <!-- Email: outlined box, label sits on the border -->
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEmail"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -92,7 +92,7 @@
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Password: outlined box, label sits on the border -->
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -129,7 +129,7 @@
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Sign In Button -->
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSignIn"
             android:layout_width="0dp"
@@ -146,7 +146,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilPassword" />
 
-        <!-- OR Divider -->
+
         <LinearLayout
             android:id="@+id/dividerContainer"
             android:layout_width="0dp"
@@ -180,7 +180,7 @@
                 android:background="@color/stroke_pill" />
         </LinearLayout>
 
-        <!-- Google Button -->
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnGoogleSignUp"
             android:layout_width="0dp"
@@ -212,7 +212,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnGoogleSignUp" />
 
-        <!-- CHAIN TAIL -->
+
         <TextView
             android:id="@+id/tvSignUp"
             android:layout_width="wrap_content"

@@ -10,7 +10,7 @@
 
 
 
-    <!-- Main Chat Screen -->
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -40,7 +40,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Header -->
+
         <LinearLayout
             android:id="@+id/headerLayout"
             android:layout_width="0dp"
@@ -84,7 +84,7 @@
 
         </LinearLayout>
 
-        <!-- Subtitle (kept for compatibility if your code updates it) -->
+
         <TextView
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
@@ -94,9 +94,9 @@
             app:layout_constraintTop_toBottomOf="@id/headerLayout"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Chat Messages -->
 
-        <!-- Centered Prompt (hide in code when rvChat has items) -->
+
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvChat"
             android:layout_width="0dp"
@@ -139,8 +139,8 @@
             app:layout_constraintStart_toStartOf="@id/rvChat"
             app:layout_constraintEnd_toEndOf="@id/rvChat" />
 
-        <!-- Pill Message Input Container (Text Field + Send Button Only) -->
-        <!-- Pill Message Input Container (floats over chat messages) -->
+
+
         <LinearLayout
             android:id="@+id/messageInputLayout"
             android:layout_width="0dp"
@@ -203,7 +203,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Sidebar -->
+
 
 
     <LinearLayout
@@ -215,7 +215,7 @@
         android:layout_gravity="start"
         >
 
-        <!-- Pinned App Title     -->
+
         <TextView
             android:id="@+id/tvSidebarTitle"
             android:layout_width="match_parent"
@@ -228,7 +228,7 @@
             android:textColor="@color/content_primary"
             android:textStyle="bold" />
 
-        <!-- Scrollable Content (Actions + Chats Header + Conversations) with Top & Bottom Fade -->
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"

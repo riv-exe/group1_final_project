@@ -33,7 +33,7 @@
             android:orientation="vertical"
             android:paddingBottom="16dp">
 
-            <!-- Hero Identity Card -->
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -94,7 +94,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Section: Profile details -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -121,7 +121,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Display name -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -152,7 +152,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Username -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -183,7 +183,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Email -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -214,7 +214,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Bio -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -245,7 +245,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Birthday -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -276,7 +276,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Gender -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -307,7 +307,7 @@
                         android:layout_marginStart="16dp"
                         android:background="@color/settings_divider" />
 
-                    <!-- Location -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -334,7 +334,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Section: Account activity -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -439,7 +439,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Edit Profile button -->
+
     <LinearLayout
         android:id="@+id/btnEditProfile"
         android:layout_width="match_parent"
@@ -468,7 +468,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Logout button -->
+
     <LinearLayout
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"

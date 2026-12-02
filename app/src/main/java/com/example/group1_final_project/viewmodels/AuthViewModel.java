@@ -28,8 +28,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 public class AuthViewModel extends ViewModel {
-
-    // Replaces the suspend function getUserData(): results arrive through this callback
     public interface UserDataCallback {
         void onResult(@Nullable UserData userData);
     }
@@ -42,7 +40,6 @@ public class AuthViewModel extends ViewModel {
     private GoogleSignInClient googleSignInClient;
 
     public AuthViewModel() {
-        // Check if user is already logged in
         FirebaseUser current = auth.getCurrentUser();
         if (current != null) {
             String displayName = current.getDisplayName();
@@ -54,8 +51,6 @@ public class AuthViewModel extends ViewModel {
         return authState;
     }
 
-    // ============ GOOGLE SIGN UP METHODS ============
-
     public void setupGoogleSignUp(@NonNull Context context) {
         String webClientId = getWebClientId(context);
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
@@ -63,7 +58,6 @@ public class AuthViewModel extends ViewModel {
                 .requestEmail()
                 .requestProfile()
                 .build();
-        // Application context so the ViewModel doesn't hold on to the Activity
         googleSignInClient = GoogleSignIn.getClient(context.getApplicationContext(), gso);
     }
 
@@ -76,8 +70,6 @@ public class AuthViewModel extends ViewModel {
             if (resId != 0) {
                 return context.getString(resId);
             } else {
-                // If not found, you need to manually add your Web Client ID
-                // Get this from google-services.json (client_type: 3)
                 return "PUT_YOUR_";
             }
         } catch (Exception e) {
@@ -166,8 +158,6 @@ public class AuthViewModel extends ViewModel {
         return "User";
     }
 
-    // ============ EMAIL SIGN UP METHODS ============
-
     public void signUp(@NonNull String email, @NonNull String password, @NonNull String name) {
         authState.setValue(AuthState.Loading.INSTANCE);
 
@@ -196,8 +186,6 @@ public class AuthViewModel extends ViewModel {
                         authState.setValue(new AuthState.Error(errorMessage(e, "Sign up failed"))));
     }
 
-    // ============ EMAIL SIGN IN METHODS ============
-
     public void signIn(@NonNull String email, @NonNull String password) {
         authState.setValue(AuthState.Loading.INSTANCE);
 
@@ -208,8 +196,6 @@ public class AuthViewModel extends ViewModel {
                         authState.setValue(new AuthState.Error("Sign in failed"));
                         return;
                     }
-
-                    // Update last login only
                     database.child("users").child(user.getUid()).child("lastLogin")
                             .setValue(System.currentTimeMillis())
                             .addOnSuccessListener(unused -> {
@@ -224,10 +210,6 @@ public class AuthViewModel extends ViewModel {
                 .addOnFailureListener(e ->
                         authState.setValue(new AuthState.Error(errorMessage(e, "Sign in failed"))));
     }
-
-    // ============ DATABASE METHODS ============
-
-    // Like the original, a failed save is only logged; onDone runs either way
     private void saveUserToDatabase(@NonNull FirebaseUser user,
                                     @NonNull String name,
                                     @NonNull Runnable onDone) {
@@ -264,8 +246,6 @@ public class AuthViewModel extends ViewModel {
             onDone.run();
         }
     }
-
-    // Callback runs on the main thread. userData is null if the read fails or no data exists.
     public void getUserData(@NonNull String userId, @NonNull UserDataCallback callback) {
         database.child("users").child(userId).get()
                 .addOnSuccessListener(snapshot -> {
@@ -347,8 +327,6 @@ public class AuthViewModel extends ViewModel {
                 })
                 .addOnFailureListener(callback::onFailure);
     }
-
-    // ============ SIGN OUT METHOD ============
 
     public void signOut() {
         auth.signOut();

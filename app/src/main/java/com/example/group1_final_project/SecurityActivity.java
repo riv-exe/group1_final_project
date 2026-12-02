@@ -40,8 +40,6 @@ public class SecurityActivity extends AppCompatActivity {
     private AuthViewModel authViewModel;
     private FirebaseAuth auth;
     private FirebaseUser currentUser;
-
-    // Google re-authentication
     private GoogleSignInClient googleClient;
     private ActivityResultLauncher<android.content.Intent> googleReauthLauncher;
     private AlertDialog pendingDeleteDialog;
@@ -88,7 +86,7 @@ public class SecurityActivity extends AppCompatActivity {
         });
     }
 
-    /** Does this account have an email/password login? */
+    
     private boolean userHasPassword() {
         if (currentUser == null) return false;
         for (UserInfo info : currentUser.getProviderData()) {
@@ -106,11 +104,7 @@ public class SecurityActivity extends AppCompatActivity {
         }
     }
 
-    // ---------------------------------------------------------------
-    // Google re-authentication
-    // ---------------------------------------------------------------
-
-    /** Must run in onCreate (launchers have to be registered before the activity starts). */
+    
     private void setUpGoogleReauth() {
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
@@ -122,7 +116,6 @@ public class SecurityActivity extends AppCompatActivity {
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
                     if (result.getResultCode() != RESULT_OK || result.getData() == null) {
-                        // User closed the Google picker
                         resetPendingDeleteButton();
                         return;
                     }
@@ -157,8 +150,6 @@ public class SecurityActivity extends AppCompatActivity {
         pendingDeleteDialog = dialog;
         pendingDeleteBtn = deleteBtn;
         deleteBtn.setEnabled(false);
-
-        // Sign out of the cached Google session first so the account picker always shows
         googleClient.signOut().addOnCompleteListener(task ->
                 googleReauthLauncher.launch(googleClient.getSignInIntent()));
     }
@@ -168,10 +159,6 @@ public class SecurityActivity extends AppCompatActivity {
             pendingDeleteBtn.setEnabled(true);
         }
     }
-
-    // ---------------------------------------------------------------
-    // Delete account dialog
-    // ---------------------------------------------------------------
 
     private void showDeleteAccountDialog() {
         if (currentUser == null) return;

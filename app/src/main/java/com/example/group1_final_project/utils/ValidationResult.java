@@ -3,15 +3,10 @@ package com.example.group1_final_project.utils;
 import androidx.annotation.NonNull;
 
 import java.util.Objects;
-
-// Replaces Kotlin's sealed class. The private constructor means only the
-// nested classes below can extend it, which mimics "sealed" without needing Java 17.
 public abstract class ValidationResult {
 
     private ValidationResult() {
     }
-
-    // Replaces: object Success : ValidationResult()
     public static final class Success extends ValidationResult {
         public static final Success INSTANCE = new Success();
 
@@ -24,8 +19,6 @@ public abstract class ValidationResult {
             return "Success";
         }
     }
-
-    // Replaces: data class Error(val message: String) : ValidationResult()
     public static final class Error extends ValidationResult {
         private final String message;
 

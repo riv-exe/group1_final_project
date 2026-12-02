@@ -6,8 +6,6 @@ import android.util.Patterns;
 import androidx.annotation.NonNull;
 
 public final class Validation {
-
-    // Replaces Kotlin's "object": static methods only, no instances
     private Validation() {
     }
 

@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/bg_primary">
 
-    <!-- Top bar -->
+
     <FrameLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -205,11 +205,11 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp">
 
-                        <!--                        <ImageView-->
-                        <!--                            android:layout_width="22dp"-->
-                        <!--                            android:layout_height="22dp"-->
-                        <!--                            android:src="@drawable/ic_devices"-->
-                        <!--                            app:tint="@color/settings_text_primary" />-->
+
+
+
+
+
 
                         <TextView
                             android:layout_width="0dp"
@@ -305,11 +305,11 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp">
 
-                        <!--                        <ImageView-->
-                        <!--                            android:layout_width="22dp"-->
-                        <!--                            android:layout_height="22dp"-->
-                        <!--                            android:src="@drawable/ic_delete"-->
-                        <!--                            app:tint="@color/settings_logout" />-->
+
+
+
+
+
 
                         <TextView
                             android:layout_width="0dp"

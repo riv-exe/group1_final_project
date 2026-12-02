@@ -3,8 +3,6 @@ package com.example.group1_final_project.viewmodels;
 import androidx.annotation.NonNull;
 
 import java.util.Objects;
-
-// Replaces Kotlin's sealed class (same pattern as ValidationResult)
 public abstract class AuthState {
 
     private AuthState() {
