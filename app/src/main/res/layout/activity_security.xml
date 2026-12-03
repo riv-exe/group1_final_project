@@ -96,18 +96,22 @@
                             app:tint="@color/settings_text_primary" />
 
                         <TextView
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="14dp"
-                            android:layout_weight="1"
                             android:text="Email"
                             android:textColor="@color/settings_text_primary"
                             android:textSize="16sp" />
 
                         <TextView
                             android:id="@+id/email"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:gravity="end"
+                            android:maxLines="1"
                             android:text="you@example.com"
                             android:textColor="@color/settings_text_secondary"
                             android:textSize="15sp" />
