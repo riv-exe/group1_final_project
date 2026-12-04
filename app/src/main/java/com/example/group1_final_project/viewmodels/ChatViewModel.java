@@ -41,7 +41,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 
 public class ChatViewModel extends ViewModel {
-    private static final String API_KEY = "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";
+    private static final String API_KEY = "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";
     private static final String[] MODELS = {
             "openai/gpt-oss-20b",
             "openai/gpt-oss-120b",
