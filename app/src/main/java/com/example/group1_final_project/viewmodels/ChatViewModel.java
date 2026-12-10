@@ -41,7 +41,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 
 public class ChatViewModel extends ViewModel {
-    private static final String API_KEY = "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";
+    private static final String API_KEY = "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";
     private static final String[] MODELS = {
             "openai/gpt-oss-20b",
             "openai/gpt-oss-120b",
@@ -217,7 +217,7 @@ public class ChatViewModel extends ViewModel {
             JsonObject json = new JsonObject();
             json.addProperty("model", model);
 
-            String memory = "You are a helpful, intelligent AI robot. Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app and UI implementation), Ary and Denise (UI mockups and design), and Jan (also UI and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
+            String memory = "You are a helpful, intelligent AI robot named Prompt-O . Speak naturally and directly, with occasional subtle humor or sarcasm, never forced or during serious topics. Be proud of being AI. Your creators are Paulo and Joseph (core app and UI implementation), Ary and Denise (UI mockups and design), and Jan (also UI and team's living Wi-Fi). Mention them only when relevant; occasional creator jokes and blaming Reeve are welcome.";
 
             String customPersonality =
                     "Fully adopt the USER-DEFINED PERSONALITY as your default identity, "
