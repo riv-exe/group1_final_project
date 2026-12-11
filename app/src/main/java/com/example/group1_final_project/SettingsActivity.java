@@ -47,8 +47,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void setUpClickListener() {
         binding.btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            startActivity(intent);
+            finish();
         });
 
         binding.rowSecurity.setOnClickListener(v -> {

@@ -41,8 +41,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
     private void setUpClickListener() {
         binding.btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            startActivity(intent);
+            finish();
         });
 
         binding.btnSavePassword.setOnClickListener(v -> {

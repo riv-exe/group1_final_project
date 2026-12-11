@@ -110,17 +110,14 @@ public class ProfileActivity extends AppCompatActivity {
             Date createdDate = new Date(userData.getCreatedAt());
             Date lastLoginDate = new Date(userData.getLastLogin());
 
-            String shownName = !isEmpty(userData.getDisplayName())
-                    ? userData.getDisplayName() : userData.getName();
-
-            binding.name.setText(shownName);
+            binding.name.setText(userData.getDisplayName());
             binding.tvEmail.setText(userData.getEmail());
             binding.tvEmailDetail.setText(userData.getEmail());
             binding.tvMemberSince.setText(dateFormat.format(createdDate));
             binding.tvLastLoginDate.setText(dateFormat.format(lastLoginDate));
             binding.tvLastLoginTime.setText(loginTimeFormat.format(lastLoginDate));
 
-            binding.tvDisplayName.setText(orNotSet(shownName));
+            binding.tvDisplayName.setText(orNotSet(userData.getDisplayName()));
             binding.tvUsername.setText(isEmpty(userData.getUsername())
                     ? "Not set" : "@" + userData.getUsername());
             binding.tvBio.setText(orNotSet(userData.getBio()));
@@ -172,7 +169,7 @@ public class ProfileActivity extends AppCompatActivity {
         authViewModel.getUserData(user.getUid(), userData -> {
             if (userData == null || isFinishing() || isDestroyed()) return;
 
-            edit.etDisplayName.setText(userData.getName());
+            edit.etDisplayName.setText(userData.getDisplayName());
             edit.etUsername.setText(userData.getUsername());
             edit.etBio.setText(userData.getBio());
             edit.etLocation.setText(userData.getLocation());
