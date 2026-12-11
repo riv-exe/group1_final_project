@@ -110,14 +110,14 @@ public class ProfileActivity extends AppCompatActivity {
             Date createdDate = new Date(userData.getCreatedAt());
             Date lastLoginDate = new Date(userData.getLastLogin());
 
-            binding.name.setText(userData.getDisplayName());
+            binding.name.setText(userData.getName());
             binding.tvEmail.setText(userData.getEmail());
             binding.tvEmailDetail.setText(userData.getEmail());
             binding.tvMemberSince.setText(dateFormat.format(createdDate));
             binding.tvLastLoginDate.setText(dateFormat.format(lastLoginDate));
             binding.tvLastLoginTime.setText(loginTimeFormat.format(lastLoginDate));
 
-            binding.tvDisplayName.setText(orNotSet(userData.getDisplayName()));
+            binding.tvDisplayName.setText(orNotSet(userData.getName()));
             binding.tvUsername.setText(isEmpty(userData.getUsername())
                     ? "Not set" : "@" + userData.getUsername());
             binding.tvBio.setText(orNotSet(userData.getBio()));
@@ -169,7 +169,7 @@ public class ProfileActivity extends AppCompatActivity {
         authViewModel.getUserData(user.getUid(), userData -> {
             if (userData == null || isFinishing() || isDestroyed()) return;
 
-            edit.etDisplayName.setText(userData.getDisplayName());
+            edit.etDisplayName.setText(userData.getName());
             edit.etUsername.setText(userData.getUsername());
             edit.etBio.setText(userData.getBio());
             edit.etLocation.setText(userData.getLocation());
@@ -197,7 +197,7 @@ public class ProfileActivity extends AppCompatActivity {
         edit.tilUsername.setError(null);
 
         Map<String, Object> data = new HashMap<>();
-        data.put("displayName", edit.etDisplayName.getText().toString().trim());
+        data.put("name", edit.etDisplayName.getText().toString().trim());
         data.put("username", username);
         data.put("bio", edit.etBio.getText().toString().trim());
         data.put("location", edit.etLocation.getText().toString().trim());

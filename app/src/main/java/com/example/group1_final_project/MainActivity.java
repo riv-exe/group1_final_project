@@ -391,11 +391,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindUserToDrawer(UserData userData) {
-        Log.d("DEBUGS", userData.getName());
-        Log.d("DEBUGS", userData.getDisplayName());
-        Log.d("DEBUGS", userData.getUsername());
-
-        binding.nameDrawerMain.setText(userData.getDisplayName());
+        binding.nameDrawerMain.setText(userData.getName());
 
         Log.d("DEBUGS", binding.nameDrawerMain.getText().toString());
         Log.d("DEBUGS", userData.toString());
