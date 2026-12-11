@@ -35,6 +35,7 @@ public class UserData implements Parcelable {
             long lastLogin) {
         this.userId = userId;
         this.name = name;
+        this.displayName = name;
         this.email = email;
         this.profileUrl = profileUrl;
         this.username = username;

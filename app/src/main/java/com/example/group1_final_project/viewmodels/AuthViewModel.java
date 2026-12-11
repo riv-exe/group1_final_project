@@ -216,6 +216,7 @@ public class AuthViewModel extends ViewModel {
         try {
             long now = System.currentTimeMillis();
 
+
             String username = generateUsername(name, user.getUid());
 
             String email = user.getEmail() != null
