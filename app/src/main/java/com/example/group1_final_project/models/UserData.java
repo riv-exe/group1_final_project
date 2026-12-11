@@ -11,7 +11,6 @@ public class UserData implements Parcelable {
 
     private String userId = "";
     private String name = "";
-    private String displayName = "";
     private String email = "";
     private String profileUrl = "";
     private String username = "";
@@ -45,7 +44,6 @@ public class UserData implements Parcelable {
 
     public String getUserId() { return userId; }
     public String getName() { return name; }
-    public String getDisplayName() { return displayName; }
     public String getEmail() { return email; }
     public String getProfileUrl() { return profileUrl; }
     public String getUsername() { return username; }
@@ -58,7 +56,6 @@ public class UserData implements Parcelable {
 
     public void setUserId(String userId) { this.userId = userId; }
     public void setName(String name) { this.name = name; }
-    public void setDisplayName(String displayName) { this.displayName = displayName; }
     public void setEmail(String email) { this.email = email; }
     public void setProfileUrl(String profileUrl) { this.profileUrl = profileUrl; }
     public void setUsername(String username) { this.username = username; }
@@ -72,7 +69,6 @@ public class UserData implements Parcelable {
     protected UserData(Parcel in) {
         userId = in.readString();
         name = in.readString();
-        displayName = in.readString();
         email = in.readString();
         profileUrl = in.readString();
         username = in.readString();
@@ -88,7 +84,6 @@ public class UserData implements Parcelable {
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(userId);
         dest.writeString(name);
-        dest.writeString(displayName);
         dest.writeString(email);
         dest.writeString(profileUrl);
         dest.writeString(username);
@@ -127,7 +122,6 @@ public class UserData implements Parcelable {
                 && lastLogin == that.lastLogin
                 && Objects.equals(userId, that.userId)
                 && Objects.equals(name, that.name)
-                && Objects.equals(displayName, that.displayName)
                 && Objects.equals(email, that.email)
                 && Objects.equals(profileUrl, that.profileUrl)
                 && Objects.equals(username, that.username)
@@ -138,7 +132,7 @@ public class UserData implements Parcelable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(userId, name, displayName, email, profileUrl,
+        return Objects.hash(userId, name, email, profileUrl,
                 username, bio, gender, location, birthday, createdAt, lastLogin);
     }
 
@@ -147,7 +141,6 @@ public class UserData implements Parcelable {
     public String toString() {
         return "UserData(userId=" + userId
                 + ", name=" + name
-                + ", displayName=" + displayName
                 + ", email=" + email
                 + ", profileUrl=" + profileUrl
                 + ", username=" + username
